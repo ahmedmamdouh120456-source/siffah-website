@@ -1656,3 +1656,61 @@
     align-items: flex-start;
   }
 }
+
+/* === Clean Zero-Overlap Layout Fixes (Desktop & Laptop & Mobile) === */
+.home-hero {
+  overflow: hidden !important;
+}
+.header-cta,
+.main-nav a {
+  white-space: nowrap !important;
+}
+.hero-actions a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+}
+.site-shell[dir='rtl'] .hero-actions a svg {
+  transform: rotate(180deg);
+}
+.site-shell[dir='ltr'] .hero-actions a svg {
+  transform: none;
+}
+
+/* Anchor Dallah neatly at bottom-right corner (mirrored with WhatsApp at bottom-left) so it NEVER covers page text or CR badge */
+.saudi-edge-rail {
+  display: none !important;
+}
+.saudi-dallah-btn {
+  top: auto !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  transform: none !important;
+}
+.siffah-concierge {
+  right: 24px !important;
+  bottom: 112px !important;
+}
+/* Give Footer generous bottom clearance so payment badges & CR never touch bottom-left WhatsApp or bottom-right Dallah */
+.site-footer--trust {
+  padding-bottom: 112px !important;
+}
+.footer-links-list {
+  grid-template-columns: 1fr !important;
+  gap: 11px !important;
+}
+@media (max-width: 768px) {
+  .saudi-dallah-btn {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+  }
+  .siffah-concierge {
+    right: 12px !important;
+    left: 12px !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .site-footer--trust {
+    padding-bottom: 104px !important;
+  }
+}

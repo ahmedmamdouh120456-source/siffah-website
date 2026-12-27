@@ -219,36 +219,7 @@
     let pourTimer = 0;
     let initialized = false;
 
-    // Smooth edge-only vertical positioning on desktop (strictly along outer right margin, never covers text or modifies cursor)
-    let targetY = window.innerHeight * 0.18;
-    let currentY = targetY;
-    let rafId = 0;
-
-    const updateEdgeY = () => {
-      if (window.innerWidth <= 768) return;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      const minY = 112;
-      const maxY = Math.max(minY, window.innerHeight - 110);
-      targetY = minY + (maxY - minY) * (0.06 + ratio * 0.84);
-      if (!rafId) rafId = window.requestAnimationFrame(animateEdge);
-    };
-
-    const animateEdge = () => {
-      rafId = 0;
-      if (window.innerWidth <= 768) return;
-      const diff = targetY - currentY;
-      currentY += diff * 0.14;
-      if (Math.abs(diff) < 0.4) currentY = targetY;
-      dallahBtn.style.transform = `translate3d(0, ${currentY.toFixed(1)}px, 0)`;
-      if (Math.abs(targetY - currentY) >= 0.4) {
-        rafId = window.requestAnimationFrame(animateEdge);
-      }
-    };
-
-    updateEdgeY();
-    window.addEventListener('scroll', updateEdgeY, { passive: true });
-    window.addEventListener('resize', updateEdgeY, { passive: true });
+    // Keep Dallah anchored cleanly at bottom-right (no mid-page overlap over Arabic copy)
 
     const triggerGreenCoffeePour = () => {
       dallahBtn.classList.remove('is-pouring');
