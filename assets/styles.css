@@ -230,50 +230,79 @@
   gap: 16px 26px;
 }
 
-/* === Ambient Scroll-Gliding Saudi Dallah & Trailing Motion Thread === */
+/* === Fast GPU-Accelerated Saudi Dallah Character & Trailing Motion Thread === */
 .saudi-motion-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 15;
+  z-index: 35;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.9s ease;
 }
-html.experience-ready .saudi-motion-backdrop {
-  opacity: 1;
-}
-.saudi-motion-svg {
+.saudi-trail-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
-#dallah-thread-main {
-  stroke: #b5e614;
-  stroke-width: 2.4;
-  opacity: 0.34;
-  filter: drop-shadow(0 0 10px rgba(201, 255, 24, 0.35));
-}
-#dallah-thread-echo {
-  stroke: #c9ff18;
-  stroke-width: 1.2;
-  stroke-dasharray: 7 11;
-  opacity: 0.24;
-}
-#dallah-glider {
-  opacity: 0.36;
-  filter: drop-shadow(0 0 16px rgba(201, 255, 24, 0.4));
+.saudi-dallah-buddy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 36;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
   will-change: transform;
+  transform: translate3d(84vw, 22vh, 0);
 }
-@media (max-width: 760px) {
-  #dallah-thread-main { opacity: 0.24; }
-  #dallah-thread-echo { opacity: 0.16; }
-  #dallah-glider { opacity: 0.28; }
+.saudi-dallah-buddy svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.saudi-buddy-bob {
+  animation: dallahBuddyBob 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+.saudi-buddy-steam {
+  animation: dallahSteamRise 2.2s ease-in-out infinite;
+}
+.saudi-buddy-steam--2 {
+  animation-delay: 0.9s;
+}
+@keyframes dallahBuddyBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes dallahSteamRise {
+  0% { opacity: 0; transform: translateY(5px); }
+  50% { opacity: 0.95; transform: translateY(-4px); }
+  100% { opacity: 0; transform: translateY(-11px); }
+}
+@media (max-width: 768px) {
+  .saudi-dallah-buddy {
+    width: 62px;
+    height: 62px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .saudi-motion-backdrop {
+  .saudi-motion-backdrop,
+  .saudi-dallah-buddy {
     display: none;
   }
+}
+
+/* === Below-the-fold rendering speed boost === */
+.services-section,
+.work-section,
+.partners-section,
+.saudi-heritage-section,
+.home-contact,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 /* === Instant First Paint, Zero Black Screen & Mobile Speed Optimizations === */

@@ -200,34 +200,50 @@
     </div>
   </div>
   <div class="saudi-motion-backdrop" aria-hidden="true">
-      <svg class="saudi-motion-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Flowing Right-to-Left Kinetic Thread (خيط الحركة) -->
-        <path id="dallah-thread-echo" d="M 1520 270 C 1260 150, 1020 560, 740 410 C 460 260, 220 570, -100 350" stroke-linecap="round" />
-        <path id="dallah-thread-main" d="M 1520 250 C 1260 130, 1020 540, 740 390 C 460 240, 220 550, -100 330" stroke-linecap="round" />
-        <!-- Gliding Saudi Dallah Silhouette Riding the Motion Thread -->
-        <g id="dallah-glider" transform="translate(1320, 240)">
-          <g transform="translate(-52, -56) scale(0.72)">
-            <!-- Steam wisps trailing upward -->
-            <path d="M58 14 C54 4, 64 -2, 60 -12" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
-            <path d="M72 10 C68 0, 78 -6, 74 -16" stroke="#c9ff18" stroke-width="2" stroke-linecap="round" opacity="0.6" />
-            <!-- Finial & Lid -->
-            <circle cx="72" cy="22" r="4" stroke="#c9ff18" stroke-width="2.4" />
-            <path d="M72 26 L72 34" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M54 48 C56 36, 65 32, 72 32 C79 32, 88 36, 90 48 Z" stroke="#c9ff18" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M50 48 L94 48" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Body -->
-            <path d="M56 48 C55 62, 51 73, 45 84 C36 100, 35 124, 45 142 C51 152, 60 158, 72 158 C84 158, 93 152, 99 142 C109 124, 108 100, 99 84 C93 73, 89 62, 88 48" stroke="#c9ff18" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Waist Accent -->
-            <path d="M45 104 Q72 112 99 104" stroke="#f5f5f0" stroke-width="1.8" opacity="0.7" />
-            <!-- Curved Beak Spout (Pointing Left in Direction of Travel!) -->
-            <path d="M47 90 C30 85, 13 73, 0 54 C-3 49, 0 46, 5 49 C18 59, 32 66, 52 70" stroke="#c9ff18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Handle (Right) -->
-            <path d="M89 56 C112 55, 128 70, 128 92 C128 112, 117 126, 101 134" stroke="#c9ff18" stroke-width="2.6" stroke-linecap="round" />
-            <!-- Base -->
-            <path d="M54 158 L48 170 L96 170 L90 158" stroke="#c9ff18" stroke-width="2.4" stroke-linejoin="round" />
-          </g>
-        </g>
+      <svg class="saudi-trail-svg" id="siffah-trail-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path id="siffah-trail-glow" stroke="#c9ff18" stroke-width="5" stroke-linecap="round" opacity="0.22" />
+        <path id="siffah-trail-main" stroke="#d8b658" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 6" opacity="0.72" />
       </svg>
+    </div>
+    <div class="saudi-dallah-buddy" id="siffah-dallah-buddy" aria-hidden="true">
+      <div class="saudi-buddy-bob">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="buddyGold" x1="25" y1="20" x2="95" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f6dc84" />
+              <stop offset="55%" stop-color="#d8ae42" />
+              <stop offset="100%" stop-color="#9e741c" />
+            </linearGradient>
+          </defs>
+          <!-- Warm soft aura circle so character pops on both dark & light backgrounds -->
+          <circle cx="62" cy="64" r="46" fill="rgba(13,14,12,0.52)" stroke="#c9ff18" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.85" />
+          <!-- Animated Arabic Coffee Steam -->
+          <path class="saudi-buddy-steam" d="M22 36 C19 28, 27 24, 23 16" stroke="#c9ff18" stroke-width="2.6" stroke-linecap="round" />
+          <path class="saudi-buddy-steam saudi-buddy-steam--2" d="M31 32 C28 24, 36 20, 32 12" stroke="#f6dc84" stroke-width="2" stroke-linecap="round" />
+          <!-- Ornate Handle (Right) -->
+          <path d="M76 44 C96 42, 105 56, 103 71 C101 84, 92 92, 79 94" stroke="url(#buddyGold)" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M76 44 C96 42, 105 56, 103 71 C101 84, 92 92, 79 94" stroke="#141610" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+          <!-- Iconic Curved Beak Spout (Left, leading direction of travel) -->
+          <path d="M47 64 C33 61, 21 53, 12 40 C10 37, 13 34, 17 37 C26 44, 36 48, 50 51 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- Lid & Crescent Finial -->
+          <circle cx="62" cy="20" r="4.2" fill="#c9ff18" stroke="#141610" stroke-width="2" />
+          <path d="M62 24 L62 30" stroke="#f6dc84" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M47 41 C49 30, 56 27, 62 27 C68 27, 75 30, 77 41 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M43 41 L81 41" stroke="#c9ff18" stroke-width="3" stroke-linecap="round" />
+          <!-- Dallah Character Body -->
+          <path d="M49 41 C48 51, 44 59, 40 67 C34 79, 36 96, 46 102 C51 105, 56 106, 62 106 C68 106, 73 105, 78 102 C88 96, 90 79, 84 67 C80 59, 76 51, 75 41 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.4" stroke-linejoin="round" />
+          <!-- Decorative Lime Belt -->
+          <path d="M41 72 Q62 78 83 72" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Expressive Cute Character Face -->
+          <circle cx="54" cy="60" r="2.7" fill="#141610" />
+          <circle cx="68" cy="60" r="2.7" fill="#141610" />
+          <circle cx="53.2" cy="59" r="0.9" fill="#ffffff" />
+          <circle cx="67.2" cy="59" r="0.9" fill="#ffffff" />
+          <path d="M56 66 Q61 70 66 66" stroke="#141610" stroke-width="2.1" stroke-linecap="round" />
+          <!-- Pedestal Base -->
+          <path d="M48 105 L44 113 L80 113 L76 105 Z" fill="#c9ff18" stroke="#141610" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
     </div>
     <div class="page-intro" aria-hidden="true">
       <div></div>
