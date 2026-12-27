@@ -192,52 +192,106 @@
     </footer>
     </div>
   </div>
-  <div class="saudi-motion-backdrop" aria-hidden="true">
-      <svg class="saudi-trail-svg" id="siffah-trail-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path id="siffah-trail-glow" stroke="#c9ff18" stroke-width="5" stroke-linecap="round" opacity="0.22" />
-        <path id="siffah-trail-main" stroke="#d8b658" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 6" opacity="0.72" />
+  <div class="saudi-edge-rail" aria-hidden="true">
+      <div class="saudi-edge-rail__progress"></div>
+    </div>
+    <button
+      type="button"
+      class="saudi-dallah-btn"
+      id="siffah-dallah-btn"
+      data-locale="ar"
+      aria-expanded="false"
+      aria-controls="siffah-concierge"
+      aria-label="دلّة صِفّة — اضغط لصب قهوة سعودية وسؤال المساعد"
+    >
+      <span class="saudi-dallah-btn__badge">اسألني</span>
+      <span class="saudi-dallah-btn__toast">اضغط لصب القهوة وسؤال مساعد صِفّة ☕</span>
+      <svg class="saudi-dallah-svg-char" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="proBrass" x1="36" y1="16" x2="98" y2="96" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8e39a" />
+            <stop offset="48%" stop-color="#d4a93d" />
+            <stop offset="100%" stop-color="#8b6515" />
+          </linearGradient>
+          <linearGradient id="saudiGreenCoffee" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c9ff18" />
+            <stop offset="45%" stop-color="#9cc932" />
+            <stop offset="100%" stop-color="#6c9422" />
+          </linearGradient>
+        </defs>
+
+        <!-- Glowing Saudi Green Coffee Pouring Stream (appears on click) -->
+        <path class="dallah-green-stream" d="M 38 48 Q 28 60, 26 84" stroke="url(#saudiGreenCoffee)" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Rising Green Coffee Steam above Finjal -->
+        <path class="dallah-steam-line" d="M 21 76 C 18 70, 25 66, 22 60" stroke="#c9ff18" stroke-width="1.8" stroke-linecap="round" />
+        <path class="dallah-steam-line dallah-steam-line--2" d="M 29 74 C 26 68, 33 64, 30 58" stroke="#b3dd3e" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- Traditional Saudi Finjal (Cup) on Left -->
+        <g id="dallah-finjal">
+          <!-- Green Coffee Fill inside Finjal -->
+          <path class="dallah-finjal-liquid" d="M 15 86 L 37 86 L 34 99 C 33 102, 29 104, 26 104 C 23 104, 19 102, 18 99 Z" fill="url(#saudiGreenCoffee)" />
+          <ellipse class="dallah-finjal-liquid" cx="26" cy="86" rx="10.5" ry="2.6" fill="#c9ff18" />
+          <!-- Finjal Porcelain Outline & Najdi Motif -->
+          <path d="M 13 83 L 39 83 L 35.5 100 C 34.5 104, 30.5 106, 26 106 C 21.5 106, 17.5 104, 16.5 100 Z" stroke="#f5f5f0" stroke-width="2" stroke-linejoin="round" />
+          <path d="M 17 92 L 21 89 L 26 92 L 31 89 L 35 92" stroke="#c9ff18" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- Sculpted Saudi Dallah Character (Tilts to Pour on Click) -->
+        <g class="dallah-pot-group">
+          <!-- Handle -->
+          <path d="M 85 38 C 102 37, 109 49, 107 62 C 105 74, 97 82, 86 84" stroke="url(#proBrass)" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Curved Beak Spout -->
+          <path d="M 59 56 C 47 54, 38 48, 30 37 C 28 34, 31 31, 35 34 C 43 40, 51 43, 62 45 Z" fill="url(#proBrass)" stroke="#0d0e0c" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Crescent Finial & Dome Lid -->
+          <circle cx="73" cy="18" r="3.4" fill="#c9ff18" stroke="#0d0e0c" stroke-width="1.5" />
+          <path d="M 73 21.5 L 73 27" stroke="#f8e39a" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 60 36 C 62 27, 68 24, 73 24 C 78 24, 84 27, 86 36 Z" fill="url(#proBrass)" stroke="#0d0e0c" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M 57 36 L 89 36" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Sleek Sculpted Dallah Body -->
+          <path d="M 62 36 C 61 45, 58 52, 54 60 C 49 71, 51 86, 59 91 C 63 94, 68 95, 73 95 C 78 95, 83 94, 87 91 C 95 86, 97 71, 92 60 C 88 52, 85 45, 84 36 Z" fill="url(#proBrass)" stroke="#0d0e0c" stroke-width="2" stroke-linejoin="round" />
+          <!-- Subtle Specular Highlight & Minimalist Friendly Eyes -->
+          <path d="M 63 44 C 61 52, 58 58, 56 64" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="67.5" cy="57" r="2.1" fill="#0d0e0c" />
+          <circle cx="78.5" cy="57" r="2.1" fill="#0d0e0c" />
+          <path d="M 69.5 63 Q 73 66 76.5 63" stroke="#0d0e0c" stroke-width="1.7" stroke-linecap="round" />
+          <!-- Waist Trim & Base -->
+          <path d="M 54 70 Q 73 75 92 70" stroke="#c9ff18" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M 61 95 L 58 103 L 88 103 L 85 95 Z" fill="#171b12" stroke="#c9ff18" stroke-width="1.6" stroke-linejoin="round" />
+        </g>
+
+        <!-- Tray Base -->
+        <path d="M 10 108 L 96 108" stroke="rgba(201,255,24,0.45)" stroke-width="1.6" stroke-linecap="round" />
       </svg>
-    </div>
-    <div class="saudi-dallah-buddy" id="siffah-dallah-buddy" aria-hidden="true">
-      <div class="saudi-buddy-bob">
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="buddyGold" x1="25" y1="20" x2="95" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f6dc84" />
-              <stop offset="55%" stop-color="#d8ae42" />
-              <stop offset="100%" stop-color="#9e741c" />
-            </linearGradient>
-          </defs>
-          <!-- Warm soft aura circle so character pops on both dark & light backgrounds -->
-          <circle cx="62" cy="64" r="46" fill="rgba(13,14,12,0.52)" stroke="#c9ff18" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.85" />
-          <!-- Animated Arabic Coffee Steam -->
-          <path class="saudi-buddy-steam" d="M22 36 C19 28, 27 24, 23 16" stroke="#c9ff18" stroke-width="2.6" stroke-linecap="round" />
-          <path class="saudi-buddy-steam saudi-buddy-steam--2" d="M31 32 C28 24, 36 20, 32 12" stroke="#f6dc84" stroke-width="2" stroke-linecap="round" />
-          <!-- Ornate Handle (Right) -->
-          <path d="M76 44 C96 42, 105 56, 103 71 C101 84, 92 92, 79 94" stroke="url(#buddyGold)" stroke-width="5.5" stroke-linecap="round" />
-          <path d="M76 44 C96 42, 105 56, 103 71 C101 84, 92 92, 79 94" stroke="#141610" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
-          <!-- Iconic Curved Beak Spout (Left, leading direction of travel) -->
-          <path d="M47 64 C33 61, 21 53, 12 40 C10 37, 13 34, 17 37 C26 44, 36 48, 50 51 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.2" stroke-linejoin="round" />
-          <!-- Lid & Crescent Finial -->
-          <circle cx="62" cy="20" r="4.2" fill="#c9ff18" stroke="#141610" stroke-width="2" />
-          <path d="M62 24 L62 30" stroke="#f6dc84" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M47 41 C49 30, 56 27, 62 27 C68 27, 75 30, 77 41 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M43 41 L81 41" stroke="#c9ff18" stroke-width="3" stroke-linecap="round" />
-          <!-- Dallah Character Body -->
-          <path d="M49 41 C48 51, 44 59, 40 67 C34 79, 36 96, 46 102 C51 105, 56 106, 62 106 C68 106, 73 105, 78 102 C88 96, 90 79, 84 67 C80 59, 76 51, 75 41 Z" fill="url(#buddyGold)" stroke="#141610" stroke-width="2.4" stroke-linejoin="round" />
-          <!-- Decorative Lime Belt -->
-          <path d="M41 72 Q62 78 83 72" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
-          <!-- Expressive Cute Character Face -->
-          <circle cx="54" cy="60" r="2.7" fill="#141610" />
-          <circle cx="68" cy="60" r="2.7" fill="#141610" />
-          <circle cx="53.2" cy="59" r="0.9" fill="#ffffff" />
-          <circle cx="67.2" cy="59" r="0.9" fill="#ffffff" />
-          <path d="M56 66 Q61 70 66 66" stroke="#141610" stroke-width="2.1" stroke-linecap="round" />
-          <!-- Pedestal Base -->
-          <path d="M48 105 L44 113 L80 113 L76 105 Z" fill="#c9ff18" stroke="#141610" stroke-width="2" stroke-linejoin="round" />
-        </svg>
+    </button>
+
+    <aside class="siffah-concierge" id="siffah-concierge" dir="rtl" aria-label="مساعد صِفّة الذكي">
+      <div class="siffah-concierge__head">
+        <div class="siffah-concierge__id">
+          <span class="siffah-concierge__dot" aria-hidden="true"></span>
+          <div>
+            <h3 class="siffah-concierge__title">مساعد صِفّة · دلّة الرياض</h3>
+            <p class="siffah-concierge__sub">قهوتك السعودية الخضراء جاهزة ☕</p>
+          </div>
+        </div>
+        <div class="siffah-concierge__controls">
+          <button type="button" class="siffah-concierge__pour" id="siffah-pour-again">صب قهوة ☕</button>
+          <button type="button" class="siffah-concierge__close" id="siffah-concierge-close" aria-label="إغلاق">×</button>
+        </div>
       </div>
-    </div>
+      <div class="siffah-concierge__messages" id="siffah-concierge-messages" aria-live="polite"></div>
+      <div class="siffah-concierge__chips" id="siffah-concierge-chips"></div>
+      <form class="siffah-concierge__form" id="siffah-concierge-form">
+        <input
+          type="text"
+          id="siffah-concierge-input"
+          autocomplete="off"
+          placeholder="اسألني عن الخدمات، الباقات، الأسعار، الأعمال..."
+        />
+        <button type="submit">إرسال</button>
+      </form>
+    </aside>
+
     <div class="page-intro" aria-hidden="true">
       <div></div>
       <div></div>

@@ -230,67 +230,409 @@
   gap: 16px 26px;
 }
 
-/* === Fast GPU-Accelerated Saudi Dallah Character & Trailing Motion Thread === */
-.saudi-motion-backdrop {
+/* === Pro Edge-Docked Saudi Dallah Companion, Green Coffee Pour & Site Assistant === */
+.saudi-edge-rail {
   position: fixed;
-  inset: 0;
-  z-index: 35;
+  top: 110px;
+  bottom: 36px;
+  right: 10px;
+  width: 3px;
+  z-index: 34;
   pointer-events: none;
-  overflow: hidden;
+  background: linear-gradient(180deg, transparent, rgba(201, 255, 24, 0.22) 25%, rgba(216, 174, 66, 0.32) 75%, transparent);
+  border-radius: 99px;
 }
-.saudi-trail-svg {
+.saudi-edge-rail__progress {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.saudi-dallah-buddy {
-  position: fixed;
   top: 0;
   left: 0;
-  z-index: 36;
-  width: 84px;
-  height: 84px;
-  pointer-events: none;
-  will-change: transform;
-  transform: translate3d(84vw, 22vh, 0);
+  right: 0;
+  height: calc(var(--scroll-progress, 0) * 100%);
+  background: linear-gradient(180deg, rgba(201, 255, 24, 0.15), #c9ff18);
+  border-radius: 99px;
 }
-.saudi-dallah-buddy svg {
-  width: 100%;
-  height: 100%;
+
+.saudi-dallah-btn {
+  position: fixed;
+  top: 0;
+  right: 18px;
+  z-index: 185;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(201, 255, 24, 0.42);
+  background: radial-gradient(circle at 30% 25%, #222719 0%, #10120e 78%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  will-change: transform;
+  transform: translate3d(0, 18vh, 0);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.saudi-dallah-btn:hover {
+  border-color: #c9ff18;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56), 0 0 24px rgba(201, 255, 24, 0.28);
+}
+.saudi-dallah-btn:focus-visible {
+  outline: 2px solid #c9ff18;
+  outline-offset: 4px;
+}
+.saudi-dallah-btn__badge {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #c9ff18;
+  color: #0d0e0c;
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.saudi-dallah-btn__toast {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  transform: translateY(-50%) translateX(8px);
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #141711;
+  border: 1px solid rgba(201, 255, 24, 0.45);
+  color: #f5f5f0;
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.saudi-dallah-btn:hover .saudi-dallah-btn__toast,
+.saudi-dallah-btn.is-pouring .saudi-dallah-btn__toast {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.saudi-dallah-btn.is-open .saudi-dallah-btn__toast {
+  opacity: 0;
+}
+
+.saudi-dallah-svg-char {
+  width: 68px;
+  height: 68px;
   display: block;
   overflow: visible;
 }
-.saudi-buddy-bob {
-  animation: dallahBuddyBob 2.6s ease-in-out infinite;
-  transform-origin: center;
+.dallah-pot-group {
+  transform-origin: 68px 58px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dallahGentleFloat 3.4s ease-in-out infinite;
 }
-.saudi-buddy-steam {
-  animation: dallahSteamRise 2.2s ease-in-out infinite;
+.saudi-dallah-btn.is-pouring .dallah-pot-group {
+  animation: none;
+  transform: rotate(-28deg) translate(-5px, -3px);
 }
-.saudi-buddy-steam--2 {
-  animation-delay: 0.9s;
+.dallah-green-stream {
+  stroke-dasharray: 46;
+  stroke-dashoffset: 46;
+  opacity: 0;
+  transition: stroke-dashoffset 0.45s ease 0.18s, opacity 0.2s ease 0.15s;
 }
-@keyframes dallahBuddyBob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+.saudi-dallah-btn.is-pouring .dallah-green-stream {
+  stroke-dashoffset: 0;
+  opacity: 1;
 }
-@keyframes dallahSteamRise {
-  0% { opacity: 0; transform: translateY(5px); }
-  50% { opacity: 0.95; transform: translateY(-4px); }
+.dallah-finjal-liquid {
+  transform-origin: 24px 96px;
+  transform: scaleY(0.18);
+  opacity: 0.45;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.35s ease 0.25s;
+}
+.saudi-dallah-btn.is-pouring .dallah-finjal-liquid,
+.saudi-dallah-btn.has-poured .dallah-finjal-liquid {
+  transform: scaleY(1);
+  opacity: 1;
+}
+.dallah-steam-line {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.saudi-dallah-btn.is-pouring .dallah-steam-line,
+.saudi-dallah-btn.has-poured .dallah-steam-line {
+  animation: greenCoffeeSteam 2s ease-in-out infinite;
+}
+.dallah-steam-line--2 {
+  animation-delay: 0.7s !important;
+}
+
+@keyframes dallahGentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+@keyframes greenCoffeeSteam {
+  0% { opacity: 0; transform: translateY(4px); }
+  45% { opacity: 0.95; transform: translateY(-4px); }
   100% { opacity: 0; transform: translateY(-11px); }
 }
-@media (max-width: 768px) {
-  .saudi-dallah-buddy {
-    width: 62px;
-    height: 62px;
-  }
+
+/* === Interactive Siffah Concierge Panel === */
+.siffah-concierge {
+  position: fixed;
+  right: 112px;
+  bottom: 24px;
+  z-index: 210;
+  width: min(375px, calc(100vw - 24px));
+  max-height: min(560px, calc(100svh - 110px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid rgba(201, 255, 24, 0.35);
+  background: #10120e;
+  color: #f5f5f0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Cairo', 'Manrope', sans-serif;
 }
-@media (prefers-reduced-motion: reduce) {
-  .saudi-motion-backdrop,
-  .saudi-dallah-buddy {
+.siffah-concierge.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.siffah-concierge__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #171b12 0%, #10120e 100%);
+  border-bottom: 1px solid rgba(201, 255, 24, 0.18);
+}
+.siffah-concierge__id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.siffah-concierge__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9ff18;
+  box-shadow: 0 0 10px #c9ff18;
+  flex-shrink: 0;
+}
+.siffah-concierge__title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0 !important;
+  color: #f5f5f0;
+}
+.siffah-concierge__sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #b7beaa;
+  letter-spacing: 0 !important;
+}
+.siffah-concierge__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.siffah-concierge__pour,
+.siffah-concierge__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 255, 24, 0.28);
+  background: rgba(201, 255, 24, 0.08);
+  color: #c9ff18;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0 !important;
+  transition: background 0.2s, color 0.2s;
+}
+.siffah-concierge__close {
+  width: 32px;
+  padding: 0;
+  font-size: 1rem;
+  color: #d5d8cc;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+}
+.siffah-concierge__pour:hover {
+  background: #c9ff18;
+  color: #0d0e0c;
+}
+.siffah-concierge__close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.siffah-concierge__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 170px;
+  max-height: 290px;
+}
+.siffah-msg {
+  max-width: 90%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  letter-spacing: 0 !important;
+  word-spacing: 0.03em;
+}
+.siffah-msg--bot {
+  align-self: flex-start;
+  background: #1a1e15;
+  border: 1px solid rgba(201, 255, 24, 0.18);
+  color: #eff2e6;
+}
+.siffah-msg--user {
+  align-self: flex-end;
+  background: #c9ff18;
+  color: #0d0e0c;
+  font-weight: 700;
+}
+.siffah-msg__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.siffah-msg__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(201, 255, 24, 0.14);
+  border: 1px solid rgba(201, 255, 24, 0.4);
+  color: #c9ff18;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.siffah-msg__links a:hover {
+  background: #c9ff18;
+  color: #0d0e0c;
+}
+
+.siffah-concierge__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: #12150f;
+}
+.siffah-concierge__chips button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 255, 24, 0.25);
+  background: rgba(201, 255, 24, 0.06);
+  color: #e4e8d8;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0 !important;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.siffah-concierge__chips button:hover {
+  background: #c9ff18;
+  border-color: #c9ff18;
+  color: #0d0e0c;
+}
+
+.siffah-concierge__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: #0c0e0a;
+}
+.siffah-concierge__form input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #171a13;
+  color: #f5f5f0;
+  font-size: 0.82rem;
+  letter-spacing: 0 !important;
+}
+.siffah-concierge__form input:focus {
+  outline: none;
+  border-color: #c9ff18;
+}
+.siffah-concierge__form button {
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: 0;
+  background: #c9ff18;
+  color: #0d0e0c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .saudi-edge-rail {
     display: none;
+  }
+  .saudi-dallah-btn {
+    top: auto !important;
+    bottom: 16px;
+    right: 14px;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    transform: none !important;
+  }
+  .saudi-dallah-svg-char {
+    width: 52px;
+    height: 52px;
+  }
+  .saudi-dallah-btn__badge {
+    font-size: 0.58rem;
+    padding: 1px 6px;
+  }
+  .saudi-dallah-btn__toast {
+    display: none;
+  }
+  .siffah-concierge {
+    right: 12px;
+    left: 12px;
+    bottom: 84px;
+    width: auto;
+    max-height: 70svh;
   }
 }
 
