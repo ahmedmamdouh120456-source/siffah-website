@@ -166,6 +166,50 @@
 
   if (pagePourStage) {
     pagePourStage.addEventListener('click', () => playStagePour(pagePourStage));
+    // Auto-pour Saudi coffee smoothly the first time the visitor scrolls to the Dallah centerpiece!
+    if ('IntersectionObserver' in window) {
+      let autoPoured = false;
+      const pourObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !autoPoured) {
+              autoPoured = true;
+              window.setTimeout(() => playStagePour(pagePourStage), 260);
+              pourObs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      pourObs.observe(pagePourStage);
+    }
+  }
+
+  // Smooth horizontal watermark drift on scroll + subtle magnetic hover on desktop primary CTAs
+  const saudiSection = document.getElementById('saudi-hospitality');
+  if (saudiSection && !reducedMotion) {
+    const updateDrift = () => {
+      const rect = saudiSection.getBoundingClientRect();
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      const clamped = Math.max(-0.5, Math.min(1.5, progress));
+      saudiSection.style.setProperty('--dallah-drift', `${((clamped - 0.5) * 140).toFixed(1)}px`);
+    };
+    updateDrift();
+    window.addEventListener('scroll', updateDrift, { passive: true });
+  }
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
+    document.querySelectorAll('.dual-cta-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
   }
 
   if (dallahBtn && concierge && msgBox && chipsBox && formEl && inputEl) {
@@ -281,9 +325,9 @@
         addMessage(
           'bot',
           isEn
-            ? 'Fresh Saudi green coffee with cardamom & saffron poured right for you! ☕✨ How can Siffah help elevate your brand today?'
-            : 'أبشر! صبّينا لك فنجال قهوة سعودية خضراء بالهيل والزعفران ☕✨ سمّ وش المشروع اللي ودّك نبدأ فيه سوا؟',
-          [{ label: isEn ? 'Browse Siffah Store' : 'تصفّح متجر صِفّة', href: storeUrl }]
+            ? 'Fresh Saudi coffee with cardamom & saffron poured right for you! ☕✨ How can Siffah help elevate your brand today?'
+            : 'أبشر! صبّينا لك فنجال قهوة سعودية بالهيل والزعفران ☕✨ سمّ وش المشروع اللي ودّك نبدأ فيه سوا؟',
+          [{ label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl }]
         );
         return;
       }
@@ -294,10 +338,10 @@
           'bot',
           isEn
             ? 'Siffah Store includes 47+ creative services & monthly packages across 12 categories with transparent prices, timelines, and instant online checkout on Salla.'
-            : 'في متجر صِفّة عندنا أكثر من 47 خدمة وباقة إبداعية في 12 قسم (الباقات، المحتوى الشهري، الهوية، التصوير، الفيديو، المواقع وغيرها) بأسعار ومدد واضحة وطلب فوري أونلاين عبر سلة.',
+            : 'أبشر! في متجر صِفّة عندنا أكثر من 47 خدمة وباقة إبداعية في 12 قسم بأسعار ومدد واضحة وتقدر تختار وتطلب بنفسك أونلاين فوراً، أو تتواصل معنا نضبّط لك عرض خاص.',
           [
-            { label: isEn ? 'Open Siffah Store ↗' : 'افتح متجر صِفّة ↗', href: storeUrl },
-            { label: isEn ? 'WhatsApp Advice' : 'استشارة واتساب', href: 'https://wa.me/966597071271', external: true },
+            { label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl },
+            { label: isEn ? 'WhatsApp Us' : 'تواصل معنا واتساب', href: 'https://wa.me/966597071271', external: true },
           ]
         );
         return;
@@ -309,8 +353,8 @@
           'bot',
           isEn
             ? 'Online checkout is active on Siffah Store via Salla supporting Mada, Apple Pay, Visa, Mastercard, Samsung Pay, and STC Pay.'
-            : 'الدفع الإلكتروني مفعّل مباشرة على متجر صِفّة عبر سلة ويدعم: مدى، Apple Pay، فيزا، ماستركارد، Samsung Pay، و STC Pay بأمان تام.',
-          [{ label: isEn ? 'Go to Siffah Store ↗' : 'تصفّح المتجر الآن ↗', href: storeUrl }]
+            : 'الدفع الإلكتروني مفعّل عندنا في متجر صِفّة على سلة ويدعم: مدى، Apple Pay، فيزا، ماستركارد، Samsung Pay، و STC Pay بكل أمان وسهولة.',
+          [{ label: isEn ? 'Go to Siffah Store ↗' : 'اختر من المتجر الآن ↗', href: storeUrl }]
         );
         return;
       }
@@ -321,12 +365,11 @@
           'bot',
           isEn
             ? 'We deliver integrated creative solutions from Riyadh: Visual Identity & Branding, Social Media content, Video Production, Photography, and Website Design.'
-            : 'نقدّم حلول إبداعية متكاملة من قلب الرياض: تصميم الهوية البصرية، إدارة ومحتوى السوشيال ميديا، إنتاج الفيديو والتصوير، وتصميم المواقع والتطبيقات.',
+            : 'نشتغل معك من قلب الرياض على كل الحلول الإبداعية: تصميم الهوية البصرية، محتوى وإدارة السوشيال ميديا، إنتاج الفيديو والتصوير، وتصميم المواقع.',
           [
             { label: isEn ? 'All Services' : 'كل الخدمات', href: `${prefix}/service` },
             { label: isEn ? 'Branding' : 'الهوية البصرية', href: `${prefix}/branding` },
             { label: isEn ? 'Video Production' : 'إنتاج الفيديو', href: `${prefix}/video-production` },
-            { label: isEn ? 'Social Media' : 'السوشيال ميديا', href: `${prefix}/social-media` },
           ]
         );
         return;
@@ -338,11 +381,10 @@
           'bot',
           isEn
             ? 'We have 30+ real featured projects across branding, social campaigns, commercials, and film production for leading brands in Saudi Arabia.'
-            : 'تقدر تستعرض أكثر من 30 مشروع حقيقي نفّذناها لعلامات وشركات رائدة في الهوية البصرية والسوشيال ميديا وإنتاج الفيديو مباشرة هنا في الموقع.',
+            : 'شغفنا يبان في شغلنا! عندنا أكثر من 30 مشروع حقيقي نفّذناها لعلامات وشركات رائدة في السعودية في الهوية البصرية والسوشيال ميديا وإنتاج الفيديو.',
           [
-            { label: isEn ? 'Selected Work' : 'استكشف الأعمال', href: `${prefix}/#work` },
+            { label: isEn ? 'Selected Work' : 'شوف أعمالنا', href: `${prefix}/#work` },
             { label: isEn ? 'Branding Work' : 'أعمال الهوية', href: `${prefix}/branding` },
-            { label: isEn ? 'Video Work' : 'أعمال الفيديو', href: `${prefix}/video-production` },
           ]
         );
         return;
@@ -354,9 +396,9 @@
           'bot',
           isEn
             ? 'We are based in Riyadh, Saudi Arabia.\nHours: Sun–Thu 9:00 AM – 6:00 PM | Fri–Sat 4:00 PM – 10:00 PM.\nPhone/WhatsApp: 0597071271 | Email: info@siffah.com'
-            : 'موقعنا في الرياض، المملكة العربية السعودية.\nأوقات العمل: الأحد–الخميس (09:00 ص – 06:00 م) | الجمعة–السبت (04:00 م – 10:00 م).\nجوال وواتساب: 0597071271 | البريد: info@siffah.com',
+            : 'حيّاك الله في الرياض!\nأوقات الدوام: الأحد – الخميس (09:00 ص – 06:00 م) | الجمعة – السبت (04:00 م – 10:00 م).\nجوال وواتساب: 0597071271 | الإيميل: info@siffah.com',
           [
-            { label: isEn ? 'WhatsApp Now' : 'تواصل واتساب الآن', href: 'https://wa.me/966597071271', external: true },
+            { label: isEn ? 'WhatsApp Now' : 'تواصل معنا واتساب', href: 'https://wa.me/966597071271', external: true },
             { label: isEn ? 'Contact Page' : 'صفحة التواصل', href: `${prefix}/contact` },
           ]
         );
@@ -369,7 +411,7 @@
           'bot',
           isEn
             ? 'Siffah is an independent Riyadh creative agency (part of the OA Group network) turning ambitious brand visions into unmistakable visual reality.'
-            : 'صِفّة وكالة إبداعية رائدة في الرياض (وجزء من شبكة مجموعة أو إيه OA Group) متخصصة في تحويل رؤى العلامات إلى واقع بصري وتسويقي متفرّد.',
+            : 'صِفّة وكالة إبداعية رائدة في الرياض (وجزء من شبكة مجموعة أو إيه OA Group) نحول رؤى العلامات إلى واقع بصري وتسويقي يفرّقها عن الكل.',
           [{ label: isEn ? 'About Siffah' : 'تعرّف على صِفّة', href: `${prefix}/about` }]
         );
         return;
@@ -381,30 +423,29 @@
         'bot',
         isEn
           ? 'Great question! You can browse our ready packages on Siffah Store or send your inquiry straight to our Riyadh team on WhatsApp for an immediate reply.'
-          : 'سؤال جميل! تقدر تتصفح كل الباقات والأسعار مباشرة في متجر صِفّة، أو ترسل سؤالك فوراً لفريقنا بالرياض على واتساب ويردون عليك مباشرة.',
+          : 'أبشر بعزّك! تقدر تختار باقتك بنفسك من متجر صِفّة فوراً، أو ترسل سؤالك لفريقنا بالرياض على واتساب ونرد عليك مباشرة.',
         [
-          { label: isEn ? 'Send on WhatsApp ↗' : 'أرسل سؤالك على واتساب ↗', href: `https://wa.me/966597071271?text=${waText}`, external: true },
-          { label: isEn ? 'Siffah Store' : 'متجر صِفّة', href: storeUrl },
-          { label: isEn ? 'Contact Page' : 'صفحة التواصل', href: `${prefix}/contact` },
+          { label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl },
+          { label: isEn ? 'Send on WhatsApp ↗' : 'أرسل لنا على واتساب ↗', href: `https://wa.me/966597071271?text=${waText}`, external: true },
         ]
       );
     };
 
     const quickChips = isEn
       ? [
-          ['Pour coffee ☕', 'Pour Saudi green coffee'],
+          ['Pour Saudi coffee ☕', 'Pour a cup of Saudi coffee'],
           ['Services', 'What services does Siffah offer?'],
           ['Store & Prices', 'Packages and pricing'],
           ['Portfolio', 'Show me your work'],
           ['Hours & Contact', 'Contact details and hours'],
         ]
       : [
-          ['صب قهوة خضراء ☕', 'صب لي فنجال قهوة سعودية خضراء'],
-          ['خدمات صِفّة', 'وش خدمات صِفّة؟'],
-          ['الباقات والأسعار', 'أبي أعرف الباقات والأسعار في المتجر'],
-          ['طرق الدفع', 'كيف الدفع أونلاين؟'],
-          ['أعمالكم', 'ورّني أعمالكم ومشاريعكم'],
-          ['التواصل والمواعيد', 'مواعيد العمل وطريقة التواصل'],
+          ['صبّ لي فنجال قهوة ☕', 'صبّ لي فنجال قهوة سعودية'],
+          ['وش خدمات صِفّة؟', 'وش خدمات صِفّة؟'],
+          ['الباقات والأسعار', 'أبي أشوف الباقات والأسعار في المتجر'],
+          ['طرق الدفع', 'وش طرق الدفع المتاحة؟'],
+          ['ورّني شغلكم', 'ورّني أعمالكم ومشاريعكم'],
+          ['التواصل والمواعيد', 'مواعيد الدوام وطريقة التواصل'],
         ];
 
     quickChips.forEach(([label, query]) => {
@@ -427,9 +468,9 @@
           addMessage(
             'bot',
             isEn
-              ? 'Welcome to Siffah! ☕ I just poured you a cup of Saudi green coffee. Ask me anything about our services, store packages, portfolio, or Riyadh studio.'
-              : 'حيّاك الله في صِفّة! ☕ صبّينا لك فنجال قهوة سعودية خضراء تليق بك. اسألني عن أي شيء في الموقع: الخدمات، باقات المتجر والأسعار، أعمالنا، أو التواصل.',
-            [{ label: isEn ? 'Browse Store ↗' : 'تصفّح متجر صِفّة ↗', href: storeUrl }]
+              ? 'Welcome to Siffah! ☕ We just poured you a cup of Saudi coffee. Pick a package yourself in Siffah Store or ask me anything about our Riyadh studio.'
+              : 'ارحب في صِفّة! ☕ صبّينا لك فنجال قهوة سعودية بالهيل والزعفران. سمّ.. تبي تختار باقتك بنفسك من متجر صِفّة، أو تسألني عن خدماتنا وشغلنا؟',
+            [{ label: isEn ? 'Choose in Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl }]
           );
         }
       }
@@ -442,8 +483,8 @@
       addMessage(
         'bot',
         isEn
-          ? 'Another fresh cup of Saudi green coffee poured with warmth from Riyadh! ☕✨'
-          : 'أبشر! فنجال قهوة سعودية خضراء ثاني بالعافية من قلب الرياض ☕✨'
+          ? 'Another fresh cup of Saudi coffee poured with warmth from Riyadh! ☕✨'
+          : 'سمّ.. فنجال قهوة ثاني بالعافية من قلب الرياض ☕✨'
       );
     });
     formEl.addEventListener('submit', (event) => {
@@ -456,93 +497,6 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && concierge.classList.contains('is-open')) {
         toggleConcierge(false);
-      }
-    });
-  }
-
-  // 8. Second Animated Companion: Saudi Falcon (صقر صِفّة) gliding along left edge
-  const falconBtn = document.getElementById('siffah-falcon-btn');
-  const falconPop = document.getElementById('siffah-falcon-popover');
-  const falconClose = document.getElementById('siffah-falcon-close');
-  const falconTop = document.getElementById('siffah-falcon-top');
-  const falconQuote = document.getElementById('siffah-falcon-quote');
-
-  if (falconBtn && falconPop) {
-    const isEnF = falconBtn.getAttribute('data-locale') === 'en';
-    const quotes = isEnF
-      ? [
-          'Sharp vision & bold craft built to help your brand soar! Where shall we fly next?',
-          'From Riyadh to the region — 30+ projects crafted with precision and soul.',
-          'Need a fast creative launch? 47 ready services await in Siffah Store!',
-        ]
-      : [
-          'رؤية حادّة وإبداع يحلّق بعلامتك فوق المنافسين! وين ودّك نطير بك الآن؟',
-          'من قلب الرياض — أكثر من 30 مشروع حقيقي نُفّذ بدقّة وإبداع يليق بعلامتك.',
-          'تبي انطلاقة سريعة لمشروعك؟ 47 خدمة وباقة جاهزة للطلب الفوري في متجر صِفّة!',
-        ];
-    let qIdx = 0;
-    let swoopTimer = 0;
-    let fTargetY = window.innerHeight * 0.24;
-    let fCurrentY = fTargetY;
-    let fRaf = 0;
-
-    const updateFalconY = () => {
-      const mobile = window.innerWidth <= 768;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      const minY = mobile ? 94 : 120;
-      // Keep well above bottom WhatsApp button on both mobile & desktop
-      const maxY = mobile
-        ? Math.max(minY + 40, window.innerHeight * 0.56)
-        : Math.max(minY + 60, window.innerHeight - 175);
-      // Graceful counter-wave glide along the left edge
-      const wave = Math.sin(ratio * Math.PI * 2) * (mobile ? 10 : 18);
-      fTargetY = Math.max(minY, Math.min(maxY, minY + (maxY - minY) * (0.08 + ratio * 0.84) + wave));
-      if (!fRaf) fRaf = window.requestAnimationFrame(animateFalcon);
-    };
-
-    const animateFalcon = () => {
-      fRaf = 0;
-      const diff = fTargetY - fCurrentY;
-      fCurrentY += diff * 0.12;
-      if (Math.abs(diff) < 0.4) fCurrentY = fTargetY;
-      const bank = Math.max(-10, Math.min(10, diff * 0.35));
-      falconBtn.style.transform = `translate3d(0, ${fCurrentY.toFixed(1)}px, 0) rotate(${bank.toFixed(1)}deg)`;
-      if (Math.abs(fTargetY - fCurrentY) >= 0.4) {
-        fRaf = window.requestAnimationFrame(animateFalcon);
-      }
-    };
-
-    updateFalconY();
-    window.addEventListener('scroll', updateFalconY, { passive: true });
-    window.addEventListener('resize', updateFalconY, { passive: true });
-
-    const toggleFalcon = (forceState) => {
-      const open = typeof forceState === 'boolean' ? forceState : !falconPop.classList.contains('is-open');
-      falconPop.classList.toggle('is-open', open);
-      falconBtn.setAttribute('aria-expanded', String(open));
-      if (open) {
-        falconBtn.classList.remove('is-swooping');
-        void falconBtn.offsetWidth;
-        falconBtn.classList.add('is-swooping');
-        window.clearTimeout(swoopTimer);
-        swoopTimer = window.setTimeout(() => falconBtn.classList.remove('is-swooping'), 1100);
-        if (falconQuote) {
-          falconQuote.textContent = quotes[qIdx % quotes.length];
-          qIdx++;
-        }
-      }
-    };
-
-    falconBtn.addEventListener('click', () => toggleFalcon());
-    falconClose?.addEventListener('click', () => toggleFalcon(false));
-    falconTop?.addEventListener('click', () => {
-      toggleFalcon(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && falconPop.classList.contains('is-open')) {
-        toggleFalcon(false);
       }
     });
   }

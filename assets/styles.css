@@ -1133,194 +1133,188 @@
   }
 }
 
-/* === Second Animated Character: Saudi Falcon (صقر صِفّة) on Left Edge === */
-.saudi-edge-rail--left {
-  right: auto;
-  left: 10px;
-}
-.saudi-falcon-btn {
-  position: fixed;
-  top: 0;
-  left: 18px;
-  z-index: 184;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 74px;
-  height: 74px;
-  padding: 0;
-  border-radius: 22px;
-  border: 1px solid rgba(214, 171, 62, 0.48);
-  background: radial-gradient(circle at 65% 25%, #242116 0%, #10120e 80%);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  cursor: pointer;
+/* === Awwwards-Grade Kinetic Animations & Dallah Centerpiece Choreography === */
+
+/* 1. Hero Floating Architectural Dallah Orbit Emblem (Subtle Luxury Backdrop) */
+.hero-dallah-orbit {
+  position: absolute;
+  top: 16%;
+  inset-inline-end: 6vw;
+  z-index: 0;
+  width: clamp(190px, 24vw, 340px);
+  height: clamp(190px, 24vw, 340px);
+  pointer-events: none;
+  opacity: 0.42;
   will-change: transform;
-  transform: translate3d(0, 26vh, 0);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -140px), 0);
 }
-.saudi-falcon-btn:hover {
-  border-color: #c9ff18;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56), 0 0 24px rgba(201, 255, 24, 0.28);
-}
-.saudi-falcon-btn:focus-visible {
-  outline: 2px solid #c9ff18;
-  outline-offset: 4px;
-}
-.saudi-falcon-svg {
-  width: 64px;
-  height: 64px;
+.hero-dallah-orbit svg {
+  width: 100%;
+  height: 100%;
   display: block;
   overflow: visible;
 }
-.falcon-body-float {
-  transform-origin: 58px 58px;
-  animation: falconSoarFloat 3.1s ease-in-out infinite;
+.orbit-ring-slow {
+  transform-origin: 160px 160px;
+  animation: siffahSpinSlow 32s linear infinite;
 }
-.falcon-wing-left {
-  transform-origin: 54px 56px;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: falconWingL 3.1s ease-in-out infinite;
+.orbit-ring-rev {
+  transform-origin: 160px 160px;
+  animation: siffahSpinSlow 22s linear reverse infinite;
 }
-.falcon-wing-right {
-  transform-origin: 62px 56px;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: falconWingR 3.1s ease-in-out infinite;
+.hero-dallah-silhouette {
+  animation: dallahLuxuryBreath 5s ease-in-out infinite;
+  transform-origin: 160px 165px;
 }
-.saudi-falcon-btn:hover .falcon-wing-left,
-.saudi-falcon-btn.is-swooping .falcon-wing-left {
-  animation: none;
-  transform: rotate(-18deg) translate(-2px, -3px);
+@keyframes siffahSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
-.saudi-falcon-btn:hover .falcon-wing-right,
-.saudi-falcon-btn.is-swooping .falcon-wing-right {
-  animation: none;
-  transform: rotate(18deg) translate(2px, -3px);
-}
-.falcon-spark {
-  opacity: 0;
-  transform-origin: center;
-}
-.saudi-falcon-btn.is-swooping .falcon-spark {
-  animation: falconSparkBurst 0.9s ease-out forwards;
-}
-@keyframes falconSoarFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-4px) rotate(2deg); }
-}
-@keyframes falconWingL {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-9deg); }
-}
-@keyframes falconWingR {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(9deg); }
-}
-@keyframes falconSparkBurst {
-  0% { opacity: 0; transform: scale(0.4); }
-  35% { opacity: 1; transform: scale(1.15); }
-  100% { opacity: 0; transform: scale(1.55); }
+@keyframes dallahLuxuryBreath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.025); }
 }
 
-.saudi-falcon-popover {
-  position: fixed;
-  left: 104px;
-  bottom: 92px;
-  z-index: 205;
-  width: min(290px, calc(100vw - 28px));
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid rgba(201, 255, 24, 0.38);
-  background: linear-gradient(155deg, #171b12 0%, #0f110d 100%);
-  color: #f5f5f0;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
-  font-family: 'Cairo', 'Manrope', sans-serif;
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+/* 2. Infinite Kinetic Editorial Marquee Ribbon */
+.siffah-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 0;
+  background: #0d0e0c;
+  border-top: 1px solid rgba(201, 255, 24, 0.2);
+  border-bottom: 1px solid rgba(201, 255, 24, 0.2);
+  direction: ltr;
+  user-select: none;
 }
-.saudi-falcon-popover.is-open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-.saudi-falcon-popover__head {
+.siffah-marquee__track {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 36px;
+  width: max-content;
+  animation: siffahMarqueeScroll 28s linear infinite;
+  will-change: transform;
 }
-.saudi-falcon-popover__title {
-  margin: 0;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #c9ff18;
-  letter-spacing: 0 !important;
+.siffah-marquee:hover .siffah-marquee__track {
+  animation-play-state: paused;
 }
-.saudi-falcon-popover__close {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e4e7db;
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.saudi-falcon-popover__quote {
-  margin: 0 0 12px;
-  font-size: 0.82rem;
-  line-height: 1.75;
-  color: #e6eadc;
-  letter-spacing: 0 !important;
-}
-.saudi-falcon-popover__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.saudi-falcon-popover__actions a,
-.saudi-falcon-popover__actions button {
+.siffah-marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 255, 24, 0.35);
-  background: rgba(201, 255, 24, 0.1);
-  color: #c9ff18;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
+  gap: 28px;
+  font-family: 'Cairo', 'Bebas Neue', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 800;
+  color: #e8ecdc;
+  white-space: nowrap;
   letter-spacing: 0 !important;
-  transition: background 0.2s, color 0.2s;
 }
-.saudi-falcon-popover__actions a:hover,
-.saudi-falcon-popover__actions button:hover {
-  background: #c9ff18;
-  color: #0d0e0c;
+.siffah-marquee__star {
+  color: #c9ff18;
+  font-size: 0.9em;
+}
+@keyframes siffahMarqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 3. Kinetic Watermark & Luxury 3D Sheen inside Saudi Dallah Centerpiece Section */
+.saudi-kinetic-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: 'Cairo', 'Bebas Neue', sans-serif;
+  font-size: clamp(5.5rem, 15vw, 13rem);
+  font-weight: 900;
+  color: rgba(201, 255, 24, 0.045);
+  letter-spacing: 0 !important;
+  transform: translate3d(calc(-50% + var(--dallah-drift, 0px)), -50%, 0);
+  will-change: transform;
+  user-select: none;
+}
+.saudi-dallah-stage--interactive {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(214, 171, 62, 0.32) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 242, 194, 0.14);
+}
+.saudi-dallah-stage--interactive::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 255, 24, 0.08) 60deg, transparent 140deg, rgba(214, 171, 62, 0.1) 240deg, transparent 360deg);
+  animation: siffahSpinSlow 18s linear infinite;
+  pointer-events: none;
+}
+.saudi-dallah-stage--interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. Awwwards Specular Button Sheen & Card Depth Hover */
+.dual-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+.dual-cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.dual-cta-btn:hover::after {
+  transform: translateX(130%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-reel-card {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-reel-card:hover {
+    transform: translateY(-8px);
+  }
+  .work-reel-card .work-reel-media img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-reel-card:hover .work-reel-media img {
+    transform: scale(1.06);
+  }
+  .service-row {
+    transition: background-color 0.35s ease, padding-inline 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .service-row:hover {
+    background-color: rgba(201, 255, 24, 0.04);
+    padding-inline: 18px;
+  }
 }
 
 @media (max-width: 768px) {
-  .saudi-falcon-btn {
-    left: 8px !important;
-    width: 50px !important;
-    height: 50px !important;
-    border-radius: 16px !important;
-    opacity: 0.94;
+  .hero-dallah-orbit {
+    top: 10%;
+    inset-inline-end: -24px;
+    width: 170px;
+    height: 170px;
+    opacity: 0.28;
   }
-  .saudi-falcon-svg {
-    width: 42px !important;
-    height: 42px !important;
+  .siffah-marquee {
+    padding: 13px 0;
   }
-  .saudi-falcon-popover {
-    left: 12px !important;
-    right: 12px !important;
-    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
-    width: auto !important;
+  .siffah-marquee__track {
+    animation-duration: 20s;
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring-slow,
+  .orbit-ring-rev,
+  .hero-dallah-silhouette,
+  .siffah-marquee__track,
+  .saudi-dallah-stage--interactive::before {
+    animation: none !important;
   }
 }
 
