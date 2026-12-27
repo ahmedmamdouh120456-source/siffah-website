@@ -1,50 +1,100 @@
-(() => {
+/* Exact client-side replica of MotionExperience.tsx, SiteChrome.tsx menu toggle, and ContactForm.tsx */
+(function () {
+  const root = document.documentElement;
   const header = document.querySelector('.site-header');
-  const progress = document.querySelector('.scroll-progress');
-  const menuBtn = document.querySelector('.menu-trigger');
-  const drawer = document.querySelector('.mobile-drawer');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const onScroll = () => {
-    const y = window.scrollY || 0;
-    if (header) header.classList.toggle('is-scrolled', y > 36);
-    if (progress) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress.style.setProperty('--scroll-progress', String(Math.min(1, y / max)));
-    }
+  // 1. Staggered reveal observer (exact selectors & timings from MotionExperience.tsx)
+  const revealTargets = document.querySelectorAll(
+    '.motion-reveal, .section-head, .intro-grid, .service-row, .project-card, .partner-logo, .creative-statement span, .home-contact > *, .mission-grid article, .contact-layout > *, .project-gallery > *'
+  );
+  revealTargets.forEach((target, index) => {
+    target.classList.add('motion-ready');
+    target.style.setProperty('--reveal-order', String(index % 6));
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -9% 0px', threshold: 0.08 }
+    );
+    revealTargets.forEach((target) => observer.observe(target));
+  } else {
+    revealTargets.forEach((target) => target.classList.add('is-visible'));
+  }
+
+  // 2. Scroll progress & header scrolled state
+  const updateScroll = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    root.style.setProperty('--scroll-progress', String(progress));
+    root.style.setProperty('--page-scroll', `${window.scrollY}px`);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 70);
   };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
 
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
-      const open = drawer.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-    drawer.querySelectorAll('a').forEach((link) => {
+  updateScroll();
+  window.addEventListener('scroll', updateScroll, { passive: true });
+
+  // 3. 4-column curtain intro timer (exact 780ms / 180ms reduced motion)
+  window.setTimeout(
+    () => root.classList.add('experience-ready'),
+    reducedMotion ? 180 : 780
+  );
+
+  // 4. Mobile menu toggle (exact behavior from SiteChrome.tsx)
+  const menuToggle = document.getElementById('menu-toggle');
+  if (menuToggle && header) {
+    let previousOverflow = '';
+    const syncMenu = (open) => {
+      if (open) {
+        header.setAttribute('data-menu-open', 'true');
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      } else {
+        header.removeAttribute('data-menu-open');
+        document.body.style.overflow = previousOverflow;
+      }
+      root.classList.toggle('mobile-menu-open', open);
+    };
+
+    menuToggle.addEventListener('change', () => syncMenu(menuToggle.checked));
+    header.querySelectorAll('.main-nav a, .header-store').forEach((link) => {
       link.addEventListener('click', () => {
-        drawer.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        if (menuToggle.checked) {
+          menuToggle.checked = false;
+          syncMenu(false);
+        }
       });
     });
   }
 
-  const contactForm = document.getElementById('siffah-contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(contactForm);
-      const isEn = document.documentElement.lang === 'en';
-      const name = String(fd.get('name') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      const phone = String(fd.get('phone') || '').trim();
-      const message = String(fd.get('message') || '').trim();
-      const subject = isEn ? `New website inquiry from ${name}` : `استفسار جديد من ${name}`;
-      const body = isEn
-        ? `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\n\nInquiry:\n${message}`
-        : `الاسم: ${name}\nالبريد الإلكتروني: ${email}\nرقم الهاتف: ${phone || 'غير مذكور'}\n\nالاستفسار:\n${message}`;
-      window.location.href = `mailto:info@siffah.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  // 5. Contact form mailto handler (exact behavior from ContactForm.tsx)
+  document.querySelectorAll('form.contact-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const locale = form.getAttribute('data-locale') || 'ar';
+      const recipient = form.getAttribute('data-recipient') || 'info@siffah.com';
+      const formData = new FormData(form);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const phone = String(formData.get('phone') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const subject =
+        locale === 'ar'
+          ? `استفسار جديد من ${name}`
+          : `New website inquiry from ${name}`;
+      const body =
+        locale === 'ar'
+          ? `الاسم: ${name}\nالبريد الإلكتروني: ${email}\nرقم الهاتف: ${phone || 'غير مذكور'}\n\nالاستفسار:\n${message}`
+          : `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\n\nInquiry:\n${message}`;
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
-  }
+  });
 })();

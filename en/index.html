@@ -1,285 +1,546 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Siffah | Creative Agency in Riyadh</title>
-  <meta name="description" content="Visual identity, photography, video production, social media & digital storefronts in Riyadh." />
-  <link rel="icon" type="image/png" href="/assets/siffah-logo.png" />
+  <meta name="description" content="Integrated branding, social media, web design, and video production by Siffah." />
+  <link rel="icon" href="/siffah-logo.png" type="image/png" />
+  <meta property="og:title" content="Siffah | Creative Agency in Riyadh" />
+  <meta property="og:description" content="Integrated branding, social media, web design, and video production by Siffah." />
+  <meta property="og:image" content="https://siffah.com/siffah-logo.png" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
-<body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-logo" href="/en/" aria-label="Siffah">
-        <img src="/assets/siffah-logo.png" alt="Siffah" width="52" height="52" />
+<body class="min-h-screen antialiased">
+  <div id="root" tabindex="-1">
+    <div class="site-shell" dir="ltr">
+      <header class="site-header">
+      <a class="site-logo" href="/en" aria-label="Siffah">
+        <img src="/siffah-logo.png" width="52" height="52" alt="Siffah" decoding="async" />
       </a>
-      <nav class="site-nav" aria-label="Main navigation"><a href="/en/" aria-current="page">Home</a><a href="/en/service/">Services</a><a href="/en/branding/">Branding</a><a href="/en/social-media/">Social</a><a href="/en/video-production/">Production</a><a href="/en/about/">About</a></nav>
-      <div class="site-actions">
-        <a class="btn-lang" href="/" aria-label="التحويل للعربية">
-          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عربي</span>
+      <input class="menu-toggle" id="menu-toggle" type="checkbox" aria-label="Open menu" />
+      <label class="menu-trigger" for="menu-toggle" aria-label="Open and close menu">
+        <span></span>
+        <span></span>
+      </label>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/en">Home</a>
+        <a href="/en/service">Services</a>
+        <a href="/en/branding">Branding</a>
+        <a href="/en/social-media">Social</a>
+        <a href="/en/video-production">Production</a>
+        <a href="/en/about">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language-switch" href="/" aria-label="التبديل إلى العربية">
+      <svg class="language-switch__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.4 2.45 3.65 5.45 3.65 9S14.4 18.55 12 21c-2.4-2.45-3.65-5.45-3.65-9S9.6 5.45 12 3Z" />
+      </svg>
+      <span>عربي</span>
+    </a>
+        <a class="header-cta header-store min-h-11 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="https://store.siffah.com/en">
+          <span>Siffah Store</span>
+          <svg class="hidden min-[1025px]:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a class="btn-cta btn-cta--solid" href="https://store.siffah.com/en">
-          <span>Siffah Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-        <a class="btn-cta btn-cta--desktop-only" href="/en/contact/">
+        <a class="header-cta" href="/en/contact">
           <span>Start a project</span>
-        </a>
-        <button type="button" class="menu-trigger" aria-expanded="false" aria-label="Menu">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <nav class="mobile-drawer" aria-label="Mobile menu"><a href="/en/"><span>Home</span><span class="idx">01</span></a><a href="/en/service/"><span>Services</span><span class="idx">02</span></a><a href="/en/branding/"><span>Branding</span><span class="idx">03</span></a><a href="/en/social-media/"><span>Social</span><span class="idx">04</span></a><a href="/en/video-production/"><span>Production</span><span class="idx">05</span></a><a href="/en/about/"><span>About</span><span class="idx">06</span></a><a href="https://store.siffah.com/en"><span>Siffah Store</span><span class="idx">07</span></a><a href="/en/contact/"><span>Contact</span><span class="idx">08</span></a></nav>
-
-  <main>
-  <section class="home-hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/editorial-hero.webp">
-      <source src="https://ia600901.us.archive.org/32/items/freepik__ultrarealistic-cinematic-video-4k-grayscale-high-c__63554/freepik__ultrarealistic-cinematic-video-4k-grayscale-high-c__63554.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-shade"></div>
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> A CREATIVE COMPANY IN RIYADH</p>
-      <h1>
-        <span>WE MAKE.</span>
-        <strong>MOMENTS</strong>
-        <strong>IDENTITIES</strong>
-        <strong>STORIES</strong>
-      </h1>
-      <div class="hero-actions">
-        <a class="hero-primary-btn" href="https://store.siffah.com/en">
-          <span>Browse Siffah Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-        <a class="hero-link-btn" href="#work">
-          <span>Explore our work</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-        <a class="hero-link-btn" href="/en/contact/">
-          <span>Start a project</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
       </div>
-    </div>
-  </section>
+    </header>
+      <main>
+        <section class="home-hero">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/siffah-logo.png">
+            <source src="https://ia600901.us.archive.org/32/items/freepik__ultrarealistic-cinematic-video-4k-grayscale-high-c__63554/freepik__ultrarealistic-cinematic-video-4k-grayscale-high-c__63554.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-shade"></div>
+          <div class="hero-copy motion-reveal">
+            <p class="eyebrow"><span></span> A CREATIVE COMPANY IN RIYADH</p>
+            <h1>
+              <span>WE MAKE.</span>
+              <strong>MOMENTS</strong>
+              <strong>IDENTITIES</strong>
+              <strong>STORIES</strong>
+            </h1>
+            <div class="hero-actions flex-wrap">
+              <a class="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="https://store.siffah.com/en">
+                Browse Siffah Store <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href="#work">
+                Explore our work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href="/en/contact">Start a project</a>
+            </div>
+          </div>
+          <div class="hero-index">
+            <span>01</span>
+            <i></i>
+          </div>
+        </section>
 
-  <section class="store-promo">
-    <div class="store-promo__card">
-      <div class="store-promo__body">
-        <p class="eyebrow"><span></span> SIFFAH ONLINE STORE · 47 SERVICES</p>
-        <h2>Pick your creative service. Pay online <em>instantly.</em></h2>
-        <p>Clear prices, defined timelines, and instant Saudi online checkout via Mada, Apple Pay, Visa, Mastercard, and STC Pay.</p>
-        <div class="store-promo__pills">
-          <span>Mada</span>
-          <span>Apple Pay</span>
-          <span>Visa / Mastercard</span>
-          <span>STC Pay</span>
-          <span>12 Departments</span>
+        <section class="mx-auto my-10 w-[92%] max-w-[1380px] overflow-hidden rounded-[1.75rem] border border-[#3b4030] bg-[#161910] sm:my-16 md:grid md:grid-cols-[1.15fr_0.85fr]" aria-labelledby="store-promo-title">
+      <div class="p-6 sm:p-9 lg:p-12">
+        <p class="mb-3 text-sm font-extrabold text-[var(--accent)]">SIFFAH STORE</p>
+        <h2 id="store-promo-title" class="text-3xl leading-tight font-black sm:text-5xl">Find the right creative package</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#d9ddce] sm:text-base">Compare packages, prices and timelines, and order directly online through our Salla store.</p>
+        <a href="https://store.siffah.com/en" class="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-extrabold text-[var(--accent-ink)]! hover:bg-[var(--accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">
+          Browse store offers <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div aria-hidden="true" class="relative isolate overflow-hidden bg-[#202517] min-h-44 md:min-h-64">
+        <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,#46551d,transparent_75%)]">
+          <svg class="w-16! text-[var(--accent)]" viewBox="0 0 64 64">
+            <path d="M8 21 32 9l24 12v25L32 58 8 46zM8 21l24 12 24-12M32 33v25M20 15l24 12v12" />
+          </svg>
         </div>
-        <div style="margin-top:8px;">
-          <a class="hero-primary-btn" href="https://store.siffah.com/en">
-            <span>Go to Siffah Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
+        <img src="/store/editorial-hero.webp" alt="" loading="lazy" class="object-cover" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" />
+      </div>
+    </section>
+
+        <section class="intro-section motion-reveal">
+          <p class="eyebrow dark"><span></span> SIFFAH, IN BRIEF</p>
+          <div class="intro-grid">
+            <h2>We turn vision<br />into <em>tangible reality.</em></h2>
+            <p>A leading company in Riyadh specializing in comprehensive creative solutions, including photography, film production, advertising, visual identity design, and innovative marketing solutions. Our team combines creativity, professionalism, and expertise to transform clients’ visions into tangible reality through unique visual and marketing content. We strive to deliver fast, distinctive solutions that reflect each client’s identity in a creative way that efficiently achieves their goals.</p>
+          </div>
+        </section>
+
+        <section class="services-section motion-reveal" id="services">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span></span> WHAT WE DO</p>
+              <h2>Integrated solutions,<br /><em>distinctly Siffah.</em></h2>
+            </div>
+            <a href="/en/service">All services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          </div>
+          <div class="services-list">
+            <a class="service-row" href="/en/branding">
+                <span>01</span>
+                <div class="service-thumb">
+                  <img class="" src="https://siffah.figma.site/api/media/file/service-1-original.jpg" alt="Visual identity service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                </div>
+                <h3>Visual Identity &amp; Branding</h3>
+                <p>We create visual identities that are seen and felt, from the first impression to every brand interaction.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            <a class="service-row" href="/en/social-media">
+                <span>02</span>
+                <div class="service-thumb">
+                  <img class="" src="https://siffah.figma.site/api/media/file/service-2-original.jpg" alt="Social media service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                </div>
+                <h3>Social Media</h3>
+                <p>We design distinctive visual content that reflects each brand and creates meaningful engagement.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            <a class="service-row" href="/en/contact">
+                <span>03</span>
+                <div class="service-thumb">
+                  <img class="" src="https://siffah.figma.site/api/media/file/service-3-original.jpg" alt="Website design service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                </div>
+                <h3>Website Design</h3>
+                <p>We design clear, fast digital experiences that express the brand with confidence.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            <a class="service-row" href="/en/video-production">
+                <span>04</span>
+                <div class="service-thumb">
+                  <img class="" src="https://siffah.figma.site/api/media/file/service-4-original.jpg" alt="Video production service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                </div>
+                <h3>Video Production</h3>
+                <p>High-quality video content that captures attention from the very first frame.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+          </div>
+        </section>
+
+        <section class="work-section motion-reveal" id="work">
+          <div class="section-head dark">
+            <div>
+              <p class="eyebrow dark"><span></span> SELECTED WORK</p>
+              <h2>Our work says<br /><em>the rest.</em></h2>
+            </div>
+            <p>Real projects, crafted to give ambitious brands a presence of their own.</p>
+          </div>
+          <div class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 mt-10 sm:mt-14">
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/711-branding">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-1-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>711 Branding</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/odore-branding">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-2-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Odore Branding</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/al-aqali">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-1-original.jpg" alt="" width="1024" height="1024" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Al-Aqali</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/smart-homes">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-2-original.jpg" alt="" width="1024" height="1024" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Smart Homes</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/block-solution">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-1-original.jpg" alt="" width="1536" height="864" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Block Solution</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/shaghel-balak">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-2-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Shaghel Balak</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/q-clean">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-3-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Q Clean</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/skool">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-4-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Skool</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/tyla">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-5-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Tyla</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/xb">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/branding-6-original.jpg" alt="" width="500" height="300" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>XB</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/samawer">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-3-original.png" alt="" width="819" height="1024" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>SAMAWER</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/alsayad">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-4-original.jpg" alt="" width="150" height="150" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Alsayad</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/jeddah-chamber">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-5-original.jpg" alt="" width="150" height="150" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Jeddah Chamber</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/classy">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-6-original.jpg" alt="" width="150" height="150" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>CLASSY</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/omrancom">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/social-7-original.jpg" alt="" width="1024" height="1024" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Omrancom</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/sub-and-ship">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-01-original.png" alt="" width="1389" height="2032" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Sub &amp; Ship</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/lifelines-social">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-02-original.png" alt="" width="1389" height="2033" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>LIFELINES</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/morni">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-03-original.png" alt="" width="1389" height="2032" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Morni</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/morni-care-service">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-04-original.png" alt="" width="760" height="903" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Morni Care Service</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/bubblegum-juices">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-05-original.png" alt="" width="760" height="906" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Bubblegum Juices</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/beast-house">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/portfolio-art-06-original.png" alt="" width="760" height="906" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Beast House</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/life-lines">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-3-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Life Lines</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/first-wonder">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-4-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>First Wonder</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/degas">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-5-original.jpg" alt="" width="1536" height="864" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Degas</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/formula-e-2023">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-6-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Formula E 2023 Music Festival</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/3ard-moghry">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-7-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>3ard Moghry</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/mewa">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-8-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>MEWA</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/ya-dunia-zedeeni">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-9-original.jpg" alt="" width="1536" height="864" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Ya Dunia Zedeeni</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/believing-in-me">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-10-original.png" alt="" width="1024" height="580" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Believing in Me</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/laboys">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-11-original.png" alt="" width="1024" height="577" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>LABOYS</bdi>
+          </h3>
+        </a>
+      <a class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" href="/en/work/harley-davidson-gathering">
+          <div class="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-sm bg-neutral-900">
+            <img src="https://siffah.figma.site/api/media/file/video-12-original.jpg" alt="" width="1024" height="576" loading="lazy" class="block h-auto max-h-full w-auto max-w-full object-contain" />
+          </div>
+          <h3 class="mt-3 text-lg font-bold underline-offset-4 group-hover:underline">
+            <bdi>Harley-Davidson Gathering</bdi>
+          </h3>
+        </a>
+    </div>
+        </section>
+
+        <section class="partners-section motion-reveal">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span></span> PARTNERS IN SUCCESS</p>
+              <h2>Trust built<br /><em>project by project.</em></h2>
+            </div>
+          </div>
+          <div class="partner-grid">
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-01-original.png" alt="Original Siffah partner logo 01" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 01</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-02-original.png" alt="Original Siffah partner logo 02" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 02</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-03-original.png" alt="Original Siffah partner logo 03" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 03</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-05-original.png" alt="Original Siffah partner logo 05" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 05</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-06-original.png" alt="Original Siffah partner logo 06" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 06</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-07-original.png" alt="Original Siffah partner logo 07" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 07</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-08-original.png" alt="Original Siffah partner logo 08" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 08</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-09-original.png" alt="Original Siffah partner logo 09" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 09</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-10-original.png" alt="Original Siffah partner logo 10" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 10</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-11-original.png" alt="Original Siffah partner logo 11" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 11</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-12-original.png" alt="Original Siffah partner logo 12" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 12</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-13-original.png" alt="Original Siffah partner logo 13" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 13</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-14-original.png" alt="Original Siffah partner logo 14" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 14</span>
+              </div>
+            <div class="partner-logo">
+                <img class="" src="https://siffah.figma.site/api/media/file/partner-15-original.png" alt="Original Siffah partner logo 15" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+                <span class="sr-only">Original Siffah partner logo 15</span>
+              </div>
+          </div>
+        </section>
+
+        <section class="creative-statement motion-reveal" dir="ltr">
+          <span>WE</span>
+          <span>MAKE.</span>
+          <span>MOMENTS</span>
+          <span>IDENTITIES</span>
+          <span>STORIES</span>
+          <span>SHOOTS</span>
+          <span>TRENDS</span>
+        </section>
+
+        <section class="home-contact motion-reveal">
+          <p class="eyebrow dark"><span></span> HAVE A PROJECT?</p>
+          <h2>Let's create something<br /><em>remarkable.</em></h2>
+          <p>Have a project, an idea, or an early vision? Talk to us. We will be with you from the first step to the final detail.</p>
+          <a href="/en/contact">Let's talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </section>
+      </main>
+      <footer class="site-footer">
+      <div class="footer-top">
+        <a class="footer-logo" href="/en">
+          <img src="/siffah-logo.png" width="92" height="92" alt="Siffah" loading="lazy" />
+        </a>
+        <div class="footer-nav">
+          <a href="/en">Home</a>
+          <a href="/en/service">Services</a>
+          <a href="https://store.siffah.com/en">Store</a>
+          <a href="/en/branding">Branding</a>
+          <a href="/en/social-media">Social</a>
+          <a href="/en/video-production">Production</a>
+          <a href="/en/about">About</a>
+          <a href="/en/contact">Contact</a>
         </div>
       </div>
-      <div class="store-promo__media">
-        <img src="/assets/editorial-hero.webp" alt="Siffah Store" loading="lazy" />
-        <span class="store-promo__tag" dir="ltr">STORE.SIFFAH.COM</span>
+      <div class="footer-bottom">
+        <p>© Siffah. All rights reserved — 2027.</p>
+        <a href="https://oagroupofficial.com/" target="_blank" rel="noreferrer">
+          Siffah is part of the OA Group network.
+        </a>
       </div>
+    </footer>
     </div>
-  </section>
-
-  <section class="packages-section">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow"><span></span> READY TO ORDER ONLINE</p>
-        <h2>Featured store<br/><em>packages.</em></h2>
-      </div>
-      <a href="https://store.siffah.com/en"><span>View all 47 services</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="page-intro" aria-hidden="true">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <span class="page-intro__mark">
+        <img src="/siffah-logo.png" width="300" height="300" alt="" decoding="sync" fetchpriority="high" />
+      </span>
     </div>
-    <div class="packages-grid">
-    <article class="pkg-card">
-      <div class="pkg-card__top">
-        <span class="pkg-code">SF-PKG-01</span>
-        <span class="pkg-badge">Start here</span>
-      </div>
-      <h3>Discovery session</h3>
-      <p>90-minute brand discovery session, mood board, two initial directions, and a priorities report.</p>
-      <div class="pkg-card__foot">
-        <div class="pkg-price">990 <small>SAR</small></div>
-        <a class="pkg-order" href="https://store.siffah.com/en">Order now <svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-    </article>
-    <article class="pkg-card">
-      <div class="pkg-card__top">
-        <span class="pkg-code">SF-PKG-02</span>
-        
-      </div>
-      <h3>Siffah Identity</h3>
-      <p>Bilingual logo, licensed fonts & colors, 10 brand applications, PDF guidelines, open files & ownership certificate.</p>
-      <div class="pkg-card__foot">
-        <div class="pkg-price">6,500 <small>SAR</small></div>
-        <a class="pkg-order" href="https://store.siffah.com/en">Order now <svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-    </article>
-    <article class="pkg-card">
-      <div class="pkg-card__top">
-        <span class="pkg-code">SF-PKG-03</span>
-        <span class="pkg-badge">Most requested</span>
-      </div>
-      <h3>Siffah Launch</h3>
-      <p>Full identity, full-day shoot, 30s launch film & 6 reels, Instagram setup & opening day coverage.</p>
-      <div class="pkg-card__foot">
-        <div class="pkg-price">10,000 <small>SAR</small></div>
-        <a class="pkg-order" href="https://store.siffah.com/en">Order now <svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-    </article>
-    <article class="pkg-card">
-      <div class="pkg-card__top">
-        <span class="pkg-code">SF-MON-02</span>
-        <span class="pkg-badge">Recommended</span>
-      </div>
-      <h3>Siffah Presence</h3>
-      <p>12 posts/month including 4 reels, monthly shoot day, story templates, and monthly performance report.</p>
-      <div class="pkg-card__foot">
-        <div class="pkg-price">4,500 <small>SAR / mo</small></div>
-        <a class="pkg-order" href="https://store.siffah.com/en">Order now <svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-    </article></div>
-  </section>
-
-  <section class="intro-section">
-    <p class="eyebrow dark"><span></span> SIFFAH, IN BRIEF</p>
-    <div class="intro-grid">
-      <h2>We turn vision<br/>into <em>tangible reality.</em></h2>
-      <p>A leading creative company in Riyadh specializing in integrated creative solutions — photography, film production, advertising, visual identity, and innovative marketing strategies.</p>
-    </div>
-  </section>
-
-  <section class="services-section" id="services">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow"><span></span> WHAT WE DO</p>
-        <h2>Integrated solutions,<br/><em>distinctly Siffah.</em></h2>
-      </div>
-      <a href="/en/service/"><span>All services</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-    </div>
-    <div class="services-list">
-    <a class="service-row" href="/en/branding/">
-      <span>01</span>
-      <div class="service-thumb"><img src="/assets/studies/identity.webp" alt="Visual Identity & Branding" loading="lazy" /></div>
-      <h3>Visual Identity & Branding</h3>
-      <p>We create visual identities that are seen and felt, from the first impression to every brand interaction.</p>
-      <span class="service-row__arrow" aria-hidden="true"><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="site-grain" aria-hidden="true"></div>
+  <a class="quick-whatsapp" href="https://wa.me/966597071271" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      <span>WhatsApp</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.45L3.5 20.5l1.4-4.25A8.5 8.5 0 1 1 20.5 11.7Z" />
+        <path d="M8.1 7.75c.2-.45.42-.46.78-.47h.35c.12 0 .3.05.4.3l.72 1.75c.08.22.05.4-.08.58l-.54.7c-.15.17-.3.32-.13.62.18.3.78 1.25 1.67 2.02 1.14 1 2.1 1.3 2.4 1.45.3.15.48.13.66-.08l.85-1c.2-.25.4-.2.68-.12l1.67.78c.28.13.47.2.53.32.07.12.07.7-.16 1.37-.23.68-1.35 1.3-1.87 1.38-.48.08-1.08.12-1.75-.1-.4-.13-.92-.3-1.58-.58-.28-.12-4.95-1.82-6.78-6.25-.52-1.25.02-2.2.18-2.55Z" />
+      </svg>
     </a>
-    <a class="service-row" href="/en/social-media/">
-      <span>02</span>
-      <div class="service-thumb"><img src="/assets/studies/content.webp" alt="Social Media" loading="lazy" /></div>
-      <h3>Social Media</h3>
-      <p>We design distinctive visual content that reflects each brand and creates meaningful engagement.</p>
-      <span class="service-row__arrow" aria-hidden="true"><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-    </a>
-    <a class="service-row" href="/en/video-production/">
-      <span>03</span>
-      <div class="service-thumb"><img src="/assets/studies/video.webp" alt="Video Production" loading="lazy" /></div>
-      <h3>Video Production</h3>
-      <p>High-quality video content that captures attention from the very first frame — from script to motion graphics.</p>
-      <span class="service-row__arrow" aria-hidden="true"><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-    </a>
-    <a class="service-row" href="https://store.siffah.com/en">
-      <span>04</span>
-      <div class="service-thumb"><img src="/assets/studies/web.webp" alt="Websites & Storefronts" loading="lazy" /></div>
-      <h3>Websites & Storefronts</h3>
-      <p>We design clear, fast digital experiences that express your brand with confidence and native e-commerce.</p>
-      <span class="service-row__arrow" aria-hidden="true"><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-    </a></div>
-  </section>
-
-  <section class="work-section" id="work">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow dark"><span></span> SELECTED WORK</p>
-        <h2>Our work says<br/><em>the rest.</em></h2>
-      </div>
-      <p style="max-width:36ch;color:#54564e;margin:0;">Real projects, crafted to give ambitious brands a presence of their own.</p>
-    </div>
-    <div class="work-grid">
-    <a class="work-card" href="/en/branding/">
-      <div class="work-card__media"><img src="/assets/studies/identity.webp" alt="Complete Brand Identities" loading="lazy" /></div>
-      <h3>Complete Brand Identities</h3>
-      <p>Logomark, visual language, and full brand guidelines</p>
-    </a>
-    <a class="work-card" href="/en/social-media/">
-      <div class="work-card__media"><img src="/assets/studies/content.webp" alt="Social Media & Campaigns" loading="lazy" /></div>
-      <h3>Social Media & Campaigns</h3>
-      <p>Monthly content calendars and engaging social campaigns</p>
-    </a>
-    <a class="work-card" href="/en/video-production/">
-      <div class="work-card__media"><img src="/assets/studies/video.webp" alt="Commercial Films & Reels" loading="lazy" /></div>
-      <h3>Commercial Films & Reels</h3>
-      <p>Direction, cinematography, editing, and motion graphics</p>
-    </a>
-    <a class="work-card" href="https://store.siffah.com/en">
-      <div class="work-card__media"><img src="/assets/studies/packaging.webp" alt="Packaging & Print Design" loading="lazy" /></div>
-      <h3>Packaging & Print Design</h3>
-      <p>Packaging dielines, boxes, and retail print collateral</p>
-    </a>
-    <a class="work-card" href="https://store.siffah.com/en">
-      <div class="work-card__media"><img src="/assets/studies/photo.webp" alt="Product & Event Photography" loading="lazy" /></div>
-      <h3>Product & Event Photography</h3>
-      <p>Studio still-life and on-location brand photography</p>
-    </a>
-    <a class="work-card" href="https://store.siffah.com/en">
-      <div class="work-card__media"><img src="/assets/studies/web.webp" alt="Websites & Digital Storefronts" loading="lazy" /></div>
-      <h3>Websites & Digital Storefronts</h3>
-      <p>Modern web experiences integrated with Salla checkout</p>
-    </a></div>
-  </section>
-
-  <section class="creative-statement" aria-hidden="true">
-    <span>WE MAKE</span><span>MOMENTS</span><span>IDENTITIES</span><span>STORIES</span><span>SHOOTS</span><span>IMPACT</span>
-  </section>
-
-  <section class="home-contact">
-    <p class="eyebrow dark"><span></span> HAVE A PROJECT?</p>
-    <h2>Let’s create something<br/><em>remarkable.</em></h2>
-    <p>Have a project, an idea, or an early vision? Talk to us or order directly from Siffah Store.</p>
-    <div class="home-contact__btns">
-      <a class="btn-dark" href="https://store.siffah.com/en"><span>Open Siffah Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      <a class="btn-outline-dark" href="/en/contact/"><span>Let's talk</span></a>
-    </div>
-  </section></main>
-
-  <footer class="site-footer">
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        <img src="/assets/siffah-logo.png" alt="Siffah" width="56" height="56" />
-        <p>A leading creative agency in Riyadh crafting visual identities, photography, film production, social media, and digital storefronts.</p>
-      </div>
-      <div class="site-footer__nav">
-        <a href="/en/">Home</a>
-        <a href="https://store.siffah.com/en">Siffah Store (Order Online)</a>
-        <a href="/en/service/">Services</a>
-        <a href="/en/branding/">Branding</a>
-        <a href="/en/social-media/">Social Media</a>
-        <a href="/en/video-production/">Video Production</a>
-        <a href="/en/about/">About Siffah</a>
-        <a href="/en/contact/">Contact Us</a>
-      </div>
-    </div>
-    <div class="site-footer__bottom">
-      <span>© 2026 Siffah · Riyadh, Saudi Arabia</span>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a href="https://www.instagram.com/siffah.stu" target="_blank" rel="noopener noreferrer">@siffah.stu</a>
-        <a href="mailto:info@siffah.com">info@siffah.com</a>
-        <a href="https://www.oagroupofficial.com/" target="_blank" rel="noopener noreferrer">Part of OA Group</a>
-      </div>
-    </div>
-  </footer>
-
-  <a class="quick-whatsapp" href="https://wa.me/966597071271" target="_blank" rel="noopener noreferrer">
-    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg><span>WhatsApp</span>
-  </a>
   <script src="/assets/app.js" defer></script>
 </body>
 </html>

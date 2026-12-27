@@ -1,112 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Services | Siffah</title>
-  <meta name="description" content="Integrated creative services by Siffah Riyadh." />
-  <link rel="icon" type="image/png" href="/assets/siffah-logo.png" />
+  <meta name="description" content="Branding, social media, website design, and video production services." />
+  <link rel="icon" href="/siffah-logo.png" type="image/png" />
+  <meta property="og:title" content="Services | Siffah" />
+  <meta property="og:description" content="Branding, social media, website design, and video production services." />
+  <meta property="og:image" content="https://siffah.com/siffah-logo.png" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
-<body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-logo" href="/en/" aria-label="Siffah">
-        <img src="/assets/siffah-logo.png" alt="Siffah" width="52" height="52" />
+<body class="min-h-screen antialiased">
+  <div id="root" tabindex="-1">
+    <div class="site-shell" dir="ltr">
+      <header class="site-header">
+      <a class="site-logo" href="/en" aria-label="Siffah">
+        <img src="/siffah-logo.png" width="52" height="52" alt="Siffah" decoding="async" />
       </a>
-      <nav class="site-nav" aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/service/" aria-current="page">Services</a><a href="/en/branding/">Branding</a><a href="/en/social-media/">Social</a><a href="/en/video-production/">Production</a><a href="/en/about/">About</a></nav>
-      <div class="site-actions">
-        <a class="btn-lang" href="/service/" aria-label="التحويل للعربية">
-          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>عربي</span>
+      <input class="menu-toggle" id="menu-toggle" type="checkbox" aria-label="Open menu" />
+      <label class="menu-trigger" for="menu-toggle" aria-label="Open and close menu">
+        <span></span>
+        <span></span>
+      </label>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/en">Home</a>
+        <a href="/en/service">Services</a>
+        <a href="/en/branding">Branding</a>
+        <a href="/en/social-media">Social</a>
+        <a href="/en/video-production">Production</a>
+        <a href="/en/about">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="language-switch" href="/service" aria-label="التبديل إلى العربية">
+      <svg class="language-switch__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.4 2.45 3.65 5.45 3.65 9S14.4 18.55 12 21c-2.4-2.45-3.65-5.45-3.65-9S9.6 5.45 12 3Z" />
+      </svg>
+      <span>عربي</span>
+    </a>
+        <a class="header-cta header-store min-h-11 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="https://store.siffah.com/en">
+          <span>Siffah Store</span>
+          <svg class="hidden min-[1025px]:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a class="btn-cta btn-cta--solid" href="https://store.siffah.com/en">
-          <span>Siffah Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-        <a class="btn-cta btn-cta--desktop-only" href="/en/contact/">
+        <a class="header-cta" href="/en/contact">
           <span>Start a project</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <button type="button" class="menu-trigger" aria-expanded="false" aria-label="Menu">
-          <span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
-
-  <nav class="mobile-drawer" aria-label="Mobile menu"><a href="/en/"><span>Home</span><span class="idx">01</span></a><a href="/en/service/"><span>Services</span><span class="idx">02</span></a><a href="/en/branding/"><span>Branding</span><span class="idx">03</span></a><a href="/en/social-media/"><span>Social</span><span class="idx">04</span></a><a href="/en/video-production/"><span>Production</span><span class="idx">05</span></a><a href="/en/about/"><span>About</span><span class="idx">06</span></a><a href="https://store.siffah.com/en"><span>Siffah Store</span><span class="idx">07</span></a><a href="/en/contact/"><span>Contact</span><span class="idx">08</span></a></nav>
-
-  <main>
-  <section class="interior-hero">
-    <p class="eyebrow"><span></span> WHAT WE CAN DO</p>
-    <h1>Memorable moments.<br/>Identities. Stories. Trends.</h1>
-    <div class="hero-actions">
-      <a class="hero-primary-btn" href="https://store.siffah.com/en"><span>Browse all 47 services in Store</span><svg class="svg-icon arrow-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-    </div>
-  </section>
-  <section class="cards-section"><div class="cards-grid-2">
-    <a class="dark-card" href="/en/branding/">
-      <div class="dark-card__media"><img src="/assets/studies/identity.webp" alt="Visual Identity & Branding" loading="lazy" /></div>
-      <div class="dark-card__body">
-        <span style="font-family:monospace;font-size:.82rem;font-weight:800;color:var(--accent);">01</span>
-        <h2>Visual Identity & Branding</h2>
-        <p>We create visual identities that are seen and felt, from the first impression to every brand interaction.</p>
+    </header>
+      <main>
+        <section class="interior-hero service-hero motion-reveal">
+          <p class="eyebrow"><span></span> WHAT WE CAN DO</p>
+          <h1>Memorable moments.<br />Identities. Stories. Trends.</h1>
+        </section>
+        <section class="services-cards motion-reveal">
+          <a class="service-tile" href="/en/branding">
+              <div class="service-tile-image">
+                <img class="" src="https://siffah.figma.site/api/media/file/service-1-original.jpg" alt="Visual identity service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+              </div>
+              <div>
+                <span>01</span>
+                <h2>Visual Identity &amp; Branding</h2>
+                <p>We create visual identities that are seen and felt, from the first impression to every brand interaction.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </div>
+            </a>
+          <a class="service-tile" href="/en/social-media">
+              <div class="service-tile-image">
+                <img class="" src="https://siffah.figma.site/api/media/file/service-2-original.jpg" alt="Social media service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+              </div>
+              <div>
+                <span>02</span>
+                <h2>Social Media</h2>
+                <p>We design distinctive visual content that reflects each brand and creates meaningful engagement.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </div>
+            </a>
+          <a class="service-tile" href="/en/contact">
+              <div class="service-tile-image">
+                <img class="" src="https://siffah.figma.site/api/media/file/service-3-original.jpg" alt="Website design service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+              </div>
+              <div>
+                <span>03</span>
+                <h2>Website Design</h2>
+                <p>We design clear, fast digital experiences that express the brand with confidence.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </div>
+            </a>
+          <a class="service-tile" href="/en/video-production">
+              <div class="service-tile-image">
+                <img class="" src="https://siffah.figma.site/api/media/file/service-4-original.jpg" alt="Video production service" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;object-fit:cover" />
+              </div>
+              <div>
+                <span>04</span>
+                <h2>Video Production</h2>
+                <p>High-quality video content that captures attention from the very first frame.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </div>
+            </a>
+        </section>
+      </main>
+      <footer class="site-footer">
+      <div class="footer-top">
+        <a class="footer-logo" href="/en">
+          <img src="/siffah-logo.png" width="92" height="92" alt="Siffah" loading="lazy" />
+        </a>
+        <div class="footer-nav">
+          <a href="/en">Home</a>
+          <a href="/en/service">Services</a>
+          <a href="https://store.siffah.com/en">Store</a>
+          <a href="/en/branding">Branding</a>
+          <a href="/en/social-media">Social</a>
+          <a href="/en/video-production">Production</a>
+          <a href="/en/about">About</a>
+          <a href="/en/contact">Contact</a>
+        </div>
       </div>
+      <div class="footer-bottom">
+        <p>© Siffah. All rights reserved — 2027.</p>
+        <a href="https://oagroupofficial.com/" target="_blank" rel="noreferrer">
+          Siffah is part of the OA Group network.
+        </a>
+      </div>
+    </footer>
+    </div>
+  </div>
+  <div class="page-intro" aria-hidden="true">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <span class="page-intro__mark">
+        <img src="/siffah-logo.png" width="300" height="300" alt="" decoding="sync" fetchpriority="high" />
+      </span>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="site-grain" aria-hidden="true"></div>
+  <a class="quick-whatsapp" href="https://wa.me/966597071271" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      <span>WhatsApp</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.45L3.5 20.5l1.4-4.25A8.5 8.5 0 1 1 20.5 11.7Z" />
+        <path d="M8.1 7.75c.2-.45.42-.46.78-.47h.35c.12 0 .3.05.4.3l.72 1.75c.08.22.05.4-.08.58l-.54.7c-.15.17-.3.32-.13.62.18.3.78 1.25 1.67 2.02 1.14 1 2.1 1.3 2.4 1.45.3.15.48.13.66-.08l.85-1c.2-.25.4-.2.68-.12l1.67.78c.28.13.47.2.53.32.07.12.07.7-.16 1.37-.23.68-1.35 1.3-1.87 1.38-.48.08-1.08.12-1.75-.1-.4-.13-.92-.3-1.58-.58-.28-.12-4.95-1.82-6.78-6.25-.52-1.25.02-2.2.18-2.55Z" />
+      </svg>
     </a>
-    <a class="dark-card" href="/en/social-media/">
-      <div class="dark-card__media"><img src="/assets/studies/content.webp" alt="Social Media" loading="lazy" /></div>
-      <div class="dark-card__body">
-        <span style="font-family:monospace;font-size:.82rem;font-weight:800;color:var(--accent);">02</span>
-        <h2>Social Media</h2>
-        <p>We design distinctive visual content that reflects each brand and creates meaningful engagement.</p>
-      </div>
-    </a>
-    <a class="dark-card" href="/en/video-production/">
-      <div class="dark-card__media"><img src="/assets/studies/video.webp" alt="Video Production" loading="lazy" /></div>
-      <div class="dark-card__body">
-        <span style="font-family:monospace;font-size:.82rem;font-weight:800;color:var(--accent);">03</span>
-        <h2>Video Production</h2>
-        <p>High-quality video content that captures attention from the very first frame — from script to motion graphics.</p>
-      </div>
-    </a>
-    <a class="dark-card" href="https://store.siffah.com/en">
-      <div class="dark-card__media"><img src="/assets/studies/web.webp" alt="Websites & Storefronts" loading="lazy" /></div>
-      <div class="dark-card__body">
-        <span style="font-family:monospace;font-size:.82rem;font-weight:800;color:var(--accent);">04</span>
-        <h2>Websites & Storefronts</h2>
-        <p>We design clear, fast digital experiences that express your brand with confidence and native e-commerce.</p>
-      </div>
-    </a></div></section></main>
-
-  <footer class="site-footer">
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        <img src="/assets/siffah-logo.png" alt="Siffah" width="56" height="56" />
-        <p>A leading creative agency in Riyadh crafting visual identities, photography, film production, social media, and digital storefronts.</p>
-      </div>
-      <div class="site-footer__nav">
-        <a href="/en/">Home</a>
-        <a href="https://store.siffah.com/en">Siffah Store (Order Online)</a>
-        <a href="/en/service/">Services</a>
-        <a href="/en/branding/">Branding</a>
-        <a href="/en/social-media/">Social Media</a>
-        <a href="/en/video-production/">Video Production</a>
-        <a href="/en/about/">About Siffah</a>
-        <a href="/en/contact/">Contact Us</a>
-      </div>
-    </div>
-    <div class="site-footer__bottom">
-      <span>© 2026 Siffah · Riyadh, Saudi Arabia</span>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a href="https://www.instagram.com/siffah.stu" target="_blank" rel="noopener noreferrer">@siffah.stu</a>
-        <a href="mailto:info@siffah.com">info@siffah.com</a>
-        <a href="https://www.oagroupofficial.com/" target="_blank" rel="noopener noreferrer">Part of OA Group</a>
-      </div>
-    </div>
-  </footer>
-
-  <a class="quick-whatsapp" href="https://wa.me/966597071271" target="_blank" rel="noopener noreferrer">
-    <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg><span>WhatsApp</span>
-  </a>
   <script src="/assets/app.js" defer></script>
 </body>
 </html>
