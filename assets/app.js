@@ -232,10 +232,29 @@
       const div = document.createElement('div');
       div.className = `siffah-msg siffah-msg--${role}`;
       div.textContent = text;
-      if (links.length) {
+      const finalLinks = [...links];
+      // Always guarantee BOTH choices on every assistant reply: Siffah Store (choose yourself) + Contact Us
+      if (role === 'bot') {
+        const hasStore = finalLinks.some((l) => l.href.includes('store.siffah.com'));
+        const hasContact = finalLinks.some((l) => l.href.includes('wa.me') || l.href.includes('/contact'));
+        if (!hasStore) {
+          finalLinks.push({
+            label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗',
+            href: storeUrl,
+          });
+        }
+        if (!hasContact) {
+          finalLinks.push({
+            label: isEn ? 'Contact Us (WhatsApp)' : 'تواصل معنا (واتساب)',
+            href: 'https://wa.me/966597071271',
+            external: true,
+          });
+        }
+      }
+      if (finalLinks.length) {
         const wrap = document.createElement('div');
         wrap.className = 'siffah-msg__links';
-        links.forEach(({ label, href, external }) => {
+        finalLinks.forEach(({ label, href, external }) => {
           const a = document.createElement('a');
           a.href = href;
           a.textContent = label;

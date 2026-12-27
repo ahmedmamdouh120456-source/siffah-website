@@ -1323,3 +1323,114 @@
     width: auto !important;
   }
 }
+
+/* === Unified Dual Choice CTAs (Choose Yourself in Siffah Store OR Contact Us) === */
+.dual-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.dual-cta-row--center {
+  justify-content: center;
+}
+.dual-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-control);
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0 !important;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.dual-cta-btn:hover {
+  transform: translateY(-2px);
+}
+.dual-cta-btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  border: 1.5px solid var(--accent);
+}
+.dual-cta-btn--primary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+.dual-cta-btn--ghost-dark {
+  background: transparent;
+  color: #f5f5f0 !important;
+  border: 1.5px solid rgba(245, 245, 240, 0.36);
+}
+.dual-cta-btn--ghost-dark:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+.dual-cta-btn--dark-solid {
+  background: #0d0e0c;
+  color: #c9ff18 !important;
+  border: 1.5px solid #0d0e0c;
+}
+.dual-cta-btn--dark-solid:hover {
+  background: #1d2118;
+}
+.dual-cta-btn--ghost-light {
+  background: transparent;
+  color: #0d0e0c !important;
+  border: 1.5px solid rgba(13, 14, 12, 0.45);
+}
+.dual-cta-btn--ghost-light:hover {
+  background: #0d0e0c;
+  color: #c9ff18 !important;
+  border-color: #0d0e0c;
+}
+.contact-store-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(201, 255, 24, 0.32);
+  background: linear-gradient(135deg, #171b12 0%, #10120e 100%);
+}
+.contact-store-bar p {
+  margin: 0;
+  color: #e6eadc;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.slim-cta .dual-cta-row a {
+  border-radius: var(--radius-control);
+  padding: 13px 24px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.slim-cta .dual-cta-btn--dark-solid {
+  background: #0d0e0c;
+  color: #c9ff18 !important;
+  border: 1.5px solid #0d0e0c;
+}
+.slim-cta .dual-cta-btn--ghost-light {
+  background: transparent;
+  color: #0d0e0c !important;
+  border: 1.5px solid rgba(13, 14, 12, 0.55);
+}
+@media (max-width: 768px) {
+  .dual-cta-row {
+    width: 100%;
+  }
+  .dual-cta-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
