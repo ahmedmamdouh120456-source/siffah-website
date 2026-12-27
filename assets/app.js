@@ -440,4 +440,91 @@
       }
     });
   }
+
+  // 8. Second Animated Companion: Saudi Falcon (صقر صِفّة) gliding along left edge
+  const falconBtn = document.getElementById('siffah-falcon-btn');
+  const falconPop = document.getElementById('siffah-falcon-popover');
+  const falconClose = document.getElementById('siffah-falcon-close');
+  const falconTop = document.getElementById('siffah-falcon-top');
+  const falconQuote = document.getElementById('siffah-falcon-quote');
+
+  if (falconBtn && falconPop) {
+    const isEnF = falconBtn.getAttribute('data-locale') === 'en';
+    const quotes = isEnF
+      ? [
+          'Sharp vision & bold craft built to help your brand soar! Where shall we fly next?',
+          'From Riyadh to the region — 30+ projects crafted with precision and soul.',
+          'Need a fast creative launch? 47 ready services await in Siffah Store!',
+        ]
+      : [
+          'رؤية حادّة وإبداع يحلّق بعلامتك فوق المنافسين! وين ودّك نطير بك الآن؟',
+          'من قلب الرياض — أكثر من 30 مشروع حقيقي نُفّذ بدقّة وإبداع يليق بعلامتك.',
+          'تبي انطلاقة سريعة لمشروعك؟ 47 خدمة وباقة جاهزة للطلب الفوري في متجر صِفّة!',
+        ];
+    let qIdx = 0;
+    let swoopTimer = 0;
+    let fTargetY = window.innerHeight * 0.24;
+    let fCurrentY = fTargetY;
+    let fRaf = 0;
+
+    const updateFalconY = () => {
+      const mobile = window.innerWidth <= 768;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const minY = mobile ? 94 : 120;
+      // Keep well above bottom WhatsApp button on both mobile & desktop
+      const maxY = mobile
+        ? Math.max(minY + 40, window.innerHeight * 0.56)
+        : Math.max(minY + 60, window.innerHeight - 175);
+      // Graceful counter-wave glide along the left edge
+      const wave = Math.sin(ratio * Math.PI * 2) * (mobile ? 10 : 18);
+      fTargetY = Math.max(minY, Math.min(maxY, minY + (maxY - minY) * (0.08 + ratio * 0.84) + wave));
+      if (!fRaf) fRaf = window.requestAnimationFrame(animateFalcon);
+    };
+
+    const animateFalcon = () => {
+      fRaf = 0;
+      const diff = fTargetY - fCurrentY;
+      fCurrentY += diff * 0.12;
+      if (Math.abs(diff) < 0.4) fCurrentY = fTargetY;
+      const bank = Math.max(-10, Math.min(10, diff * 0.35));
+      falconBtn.style.transform = `translate3d(0, ${fCurrentY.toFixed(1)}px, 0) rotate(${bank.toFixed(1)}deg)`;
+      if (Math.abs(fTargetY - fCurrentY) >= 0.4) {
+        fRaf = window.requestAnimationFrame(animateFalcon);
+      }
+    };
+
+    updateFalconY();
+    window.addEventListener('scroll', updateFalconY, { passive: true });
+    window.addEventListener('resize', updateFalconY, { passive: true });
+
+    const toggleFalcon = (forceState) => {
+      const open = typeof forceState === 'boolean' ? forceState : !falconPop.classList.contains('is-open');
+      falconPop.classList.toggle('is-open', open);
+      falconBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        falconBtn.classList.remove('is-swooping');
+        void falconBtn.offsetWidth;
+        falconBtn.classList.add('is-swooping');
+        window.clearTimeout(swoopTimer);
+        swoopTimer = window.setTimeout(() => falconBtn.classList.remove('is-swooping'), 1100);
+        if (falconQuote) {
+          falconQuote.textContent = quotes[qIdx % quotes.length];
+          qIdx++;
+        }
+      }
+    };
+
+    falconBtn.addEventListener('click', () => toggleFalcon());
+    falconClose?.addEventListener('click', () => toggleFalcon(false));
+    falconTop?.addEventListener('click', () => {
+      toggleFalcon(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && falconPop.classList.contains('is-open')) {
+        toggleFalcon(false);
+      }
+    });
+  }
 })();

@@ -207,6 +207,78 @@
   <div class="saudi-edge-rail" aria-hidden="true">
       <div class="saudi-edge-rail__progress"></div>
     </div>
+    <div class="saudi-edge-rail saudi-edge-rail--left" aria-hidden="true">
+      <div class="saudi-edge-rail__progress"></div>
+    </div>
+
+    <button
+      type="button"
+      class="saudi-falcon-btn"
+      id="siffah-falcon-btn"
+      data-locale="en"
+      aria-expanded="false"
+      aria-controls="siffah-falcon-popover"
+      aria-label="Siffah Falcon — Tap to interact & quick-jump"
+    >
+      <svg class="saudi-falcon-svg" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="falconGold" x1="20" y1="14" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fae8a8" />
+            <stop offset="50%" stop-color="#d6ab3e" />
+            <stop offset="100%" stop-color="#7c5912" />
+          </linearGradient>
+          <linearGradient id="falconDark" x1="36" y1="26" x2="80" y2="96" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2c3322" />
+            <stop offset="100%" stop-color="#11140e" />
+          </linearGradient>
+        </defs>
+        <!-- Swoop Sparkles -->
+        <g class="falcon-spark">
+          <path d="M18 28 L22 22 L26 28 L22 34 Z" fill="#c9ff18" />
+          <path d="M90 24 L93 19 L96 24 L93 29 Z" fill="#c9ff18" />
+          <circle cx="58" cy="14" r="2.6" fill="#fae8a8" />
+        </g>
+        <g class="falcon-body-float">
+          <!-- Left Sweeping Geometric Wing -->
+          <g class="falcon-wing-left">
+            <path d="M54 54 C38 40, 22 34, 8 38 C16 48, 22 56, 30 62 C20 62, 14 65, 11 70 C24 72, 37 72, 50 68 Z" fill="url(#falconGold)" stroke="#0d0e0c" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M48 56 C35 48, 24 45, 16 46" stroke="#c9ff18" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+          <!-- Right Sweeping Geometric Wing -->
+          <g class="falcon-wing-right">
+            <path d="M62 54 C78 40, 94 34, 108 38 C100 48, 94 56, 86 62 C96 62, 102 65, 105 70 C92 72, 79 72, 66 68 Z" fill="url(#falconGold)" stroke="#0d0e0c" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M68 56 C81 48, 92 45, 100 46" stroke="#c9ff18" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+          <!-- Tail Feathers -->
+          <path d="M50 78 L45 98 L58 92 L71 98 L66 78 Z" fill="url(#falconGold)" stroke="#0d0e0c" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Sculpted Falcon Torso & Chest -->
+          <path d="M46 48 C46 36, 51 27, 58 27 C65 27, 70 36, 70 48 C71 62, 67 76, 58 84 C49 76, 45 62, 46 48 Z" fill="url(#falconDark)" stroke="#c9ff18" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Najdi Chest Diamond Emblem -->
+          <path d="M58 52 L64 60 L58 68 L52 60 Z" fill="none" stroke="#c9ff18" stroke-width="1.6" />
+          <circle cx="58" cy="60" r="2" fill="#c9ff18" />
+          <!-- Falcon Crest & Golden Curved Beak -->
+          <path d="M52 29 L58 21 L64 29" stroke="#fae8a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M55 41 L61 41 L58 50 Z" fill="url(#falconGold)" stroke="#0d0e0c" stroke-width="1.4" stroke-linejoin="round" />
+          <!-- Sharp Glowing Vision Eyes -->
+          <path d="M49 38 L54 40 L50 42 Z" fill="#c9ff18" />
+          <path d="M67 38 L62 40 L66 42 Z" fill="#c9ff18" />
+        </g>
+      </svg>
+    </button>
+
+    <aside class="saudi-falcon-popover" id="siffah-falcon-popover" dir="ltr" aria-label="Siffah Falcon">
+      <div class="saudi-falcon-popover__head">
+        <h4 class="saudi-falcon-popover__title">Siffah Falcon · Riyadh Vision 🦅</h4>
+        <button type="button" class="saudi-falcon-popover__close" id="siffah-falcon-close" aria-label="Close">×</button>
+      </div>
+      <p class="saudi-falcon-popover__quote" id="siffah-falcon-quote">Sharp vision & bold craft built to help your brand soar! Where shall we fly next?</p>
+      <div class="saudi-falcon-popover__actions">
+        <a href="https://store.siffah.com/en">Siffah Store ↗</a>
+        <a href="/en/#work">Portfolio</a>
+        <button type="button" id="siffah-falcon-top">Back to Top ↑</button>
+      </div>
+    </aside>
+
     <button
       type="button"
       class="saudi-dallah-btn"

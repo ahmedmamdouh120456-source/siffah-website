@@ -1132,3 +1132,194 @@
     filter: brightness(1.05) !important;
   }
 }
+
+/* === Second Animated Character: Saudi Falcon (صقر صِفّة) on Left Edge === */
+.saudi-edge-rail--left {
+  right: auto;
+  left: 10px;
+}
+.saudi-falcon-btn {
+  position: fixed;
+  top: 0;
+  left: 18px;
+  z-index: 184;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(214, 171, 62, 0.48);
+  background: radial-gradient(circle at 65% 25%, #242116 0%, #10120e 80%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  will-change: transform;
+  transform: translate3d(0, 26vh, 0);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.saudi-falcon-btn:hover {
+  border-color: #c9ff18;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56), 0 0 24px rgba(201, 255, 24, 0.28);
+}
+.saudi-falcon-btn:focus-visible {
+  outline: 2px solid #c9ff18;
+  outline-offset: 4px;
+}
+.saudi-falcon-svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+}
+.falcon-body-float {
+  transform-origin: 58px 58px;
+  animation: falconSoarFloat 3.1s ease-in-out infinite;
+}
+.falcon-wing-left {
+  transform-origin: 54px 56px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: falconWingL 3.1s ease-in-out infinite;
+}
+.falcon-wing-right {
+  transform-origin: 62px 56px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: falconWingR 3.1s ease-in-out infinite;
+}
+.saudi-falcon-btn:hover .falcon-wing-left,
+.saudi-falcon-btn.is-swooping .falcon-wing-left {
+  animation: none;
+  transform: rotate(-18deg) translate(-2px, -3px);
+}
+.saudi-falcon-btn:hover .falcon-wing-right,
+.saudi-falcon-btn.is-swooping .falcon-wing-right {
+  animation: none;
+  transform: rotate(18deg) translate(2px, -3px);
+}
+.falcon-spark {
+  opacity: 0;
+  transform-origin: center;
+}
+.saudi-falcon-btn.is-swooping .falcon-spark {
+  animation: falconSparkBurst 0.9s ease-out forwards;
+}
+@keyframes falconSoarFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+@keyframes falconWingL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes falconWingR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes falconSparkBurst {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.saudi-falcon-popover {
+  position: fixed;
+  left: 104px;
+  bottom: 92px;
+  z-index: 205;
+  width: min(290px, calc(100vw - 28px));
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(201, 255, 24, 0.38);
+  background: linear-gradient(155deg, #171b12 0%, #0f110d 100%);
+  color: #f5f5f0;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saudi-falcon-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.saudi-falcon-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.saudi-falcon-popover__title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #c9ff18;
+  letter-spacing: 0 !important;
+}
+.saudi-falcon-popover__close {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e7db;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.saudi-falcon-popover__quote {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: #e6eadc;
+  letter-spacing: 0 !important;
+}
+.saudi-falcon-popover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.saudi-falcon-popover__actions a,
+.saudi-falcon-popover__actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 255, 24, 0.35);
+  background: rgba(201, 255, 24, 0.1);
+  color: #c9ff18;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0 !important;
+  transition: background 0.2s, color 0.2s;
+}
+.saudi-falcon-popover__actions a:hover,
+.saudi-falcon-popover__actions button:hover {
+  background: #c9ff18;
+  color: #0d0e0c;
+}
+
+@media (max-width: 768px) {
+  .saudi-falcon-btn {
+    left: 8px !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 16px !important;
+    opacity: 0.94;
+  }
+  .saudi-falcon-svg {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .saudi-falcon-popover {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+  }
+}
