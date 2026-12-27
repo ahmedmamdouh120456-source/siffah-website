@@ -4,16 +4,13 @@
   const header = document.querySelector('.site-header');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Staggered reveal observer (exact selectors & timings from MotionExperience.tsx)
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+  // 1. Staggered reveal observer (skip hiding on mobile or above-the-fold for instant render)
   const revealTargets = document.querySelectorAll(
     '.motion-reveal, .section-head, .intro-grid, .service-row, .project-card, .partner-logo, .creative-statement span, .home-contact > *, .mission-grid article, .contact-layout > *, .project-gallery > *'
   );
-  revealTargets.forEach((target, index) => {
-    target.classList.add('motion-ready');
-    target.style.setProperty('--reveal-order', String(index % 6));
-  });
-
-  if ('IntersectionObserver' in window) {
+  if (!isMobile && !reducedMotion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -23,9 +20,18 @@
           }
         });
       },
-      { rootMargin: '0px 0px -9% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
     );
-    revealTargets.forEach((target) => observer.observe(target));
+    revealTargets.forEach((target, index) => {
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        target.classList.add('is-visible');
+        return;
+      }
+      target.classList.add('motion-ready');
+      target.style.setProperty('--reveal-order', String(index % 6));
+      observer.observe(target);
+    });
   } else {
     revealTargets.forEach((target) => target.classList.add('is-visible'));
   }
@@ -42,11 +48,12 @@
   updateScroll();
   window.addEventListener('scroll', updateScroll, { passive: true });
 
-  // 3. 4-column curtain intro timer (exact 780ms / 180ms reduced motion)
-  window.setTimeout(
-    () => root.classList.add('experience-ready'),
-    reducedMotion ? 180 : 780
-  );
+  // 3. Ultra-snappy intro curtain (instant on mobile, 300ms on desktop)
+  if (isMobile || reducedMotion) {
+    root.classList.add('experience-ready');
+  } else {
+    window.setTimeout(() => root.classList.add('experience-ready'), 300);
+  }
 
   // 4. Mobile menu toggle (exact behavior from SiteChrome.tsx)
   const menuToggle = document.getElementById('menu-toggle');
