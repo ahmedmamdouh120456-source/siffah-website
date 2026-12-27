@@ -1428,3 +1428,231 @@
     text-align: center;
   }
 }
+
+/* === Official Trust Footer (CR 7037419186, Contact, Payment Badges & Prominent OA Group) === */
+.site-footer--trust {
+  background: #080907;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 68px 6vw 28px;
+}
+.footer-trust-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.15fr;
+  gap: 48px 5vw;
+  padding-bottom: 48px;
+  align-items: start;
+}
+.footer-col--brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.footer-bio {
+  margin: 0;
+  max-width: 38ch;
+  color: #b7bab0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0 !important;
+}
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f5f5f0;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.footer-icon-circle svg {
+  width: 18px;
+  height: 18px;
+}
+.footer-icon-circle:hover,
+.footer-contact-item:hover .footer-icon-circle {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.footer-cr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+.footer-cr-emblem {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: block;
+}
+.footer-cr-emblem svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+.footer-cr-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.footer-cr-text span {
+  font-size: 0.78rem;
+  color: #b7bab0;
+  letter-spacing: 0 !important;
+}
+.footer-cr-text strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #f5f5f0;
+  letter-spacing: 0.04em !important;
+}
+
+.footer-heading {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f5f5f0;
+  letter-spacing: 0 !important;
+}
+.footer-links-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 26px;
+}
+.footer-links-list a {
+  color: #b7bab0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  letter-spacing: 0 !important;
+}
+.footer-links-list a:hover {
+  color: var(--accent);
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #e4e7dc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.footer-contact-item:hover {
+  color: var(--accent);
+}
+
+/* Prominent OA Group Network Highlight Card */
+.footer-oa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 255, 24, 0.38);
+  background: linear-gradient(135deg, rgba(201, 255, 24, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+  transition: border-color 0.25s, transform 0.25s, background 0.25s;
+}
+.footer-oa-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(201, 255, 24, 0.15) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+.footer-oa-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.06em !important;
+}
+.footer-oa-card strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f5f5f0;
+  line-height: 1.5;
+  letter-spacing: 0 !important;
+}
+.footer-oa-cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-soft);
+  letter-spacing: 0 !important;
+}
+
+.footer-bottom--trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  padding-top: 24px;
+  direction: inherit;
+}
+.footer-bottom--trust p {
+  margin: 0;
+  color: #9b9d94;
+  font-size: 0.82rem;
+}
+.footer-payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pay-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  background: #f5f5f0;
+  color: #0d0e0c !important;
+  font-family: 'Manrope', 'Cairo', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0 !important;
+  transition: transform 0.2s, background 0.2s;
+}
+.pay-pill--mada {
+  border-inline-start: 4px solid #00a99d;
+}
+.footer-payments:hover .pay-pill {
+  background: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .footer-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .site-footer--trust {
+    padding: 52px 5vw 92px;
+  }
+  .footer-bottom--trust {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
