@@ -341,3 +341,10 @@
     transform: none !important;
   }
 }
+
+/* === Solid Fill on Creative Statement Words (Remove Broken Arabic Stroke Joints) === */
+.creative-statement span,
+.creative-statement span:nth-child(2n) {
+  color: var(--accent-ink) !important;
+  -webkit-text-stroke: 0 !important;
+}
