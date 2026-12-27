@@ -690,3 +690,445 @@
   color: var(--accent-ink) !important;
   -webkit-text-stroke: 0 !important;
 }
+
+/* === Big Live Green-Coffee Pouring Stage (Inside Concierge + Page Section) === */
+.saudi-dallah-btn__mobile-label {
+  display: none;
+}
+.siffah-concierge__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 8px;
+  background: radial-gradient(circle at 50% 45%, #1c2414 0%, #0d100a 85%);
+  border-bottom: 1px solid rgba(201, 255, 24, 0.16);
+  cursor: pointer;
+}
+.siffah-concierge__stage-hint {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #c9ff18;
+  letter-spacing: 0 !important;
+  opacity: 0.9;
+}
+.siffah-pour-svg {
+  width: 225px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.pour-dallah-group {
+  transform-origin: 168px 66px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dallahGentleFloat 3.4s ease-in-out infinite;
+}
+.is-pouring-stage .pour-dallah-group {
+  animation: none;
+  transform: rotate(-28deg) translate(-12px, -6px);
+}
+.pour-stream-core,
+.pour-stream-glow {
+  stroke-dasharray: 72;
+  stroke-dashoffset: 72;
+  opacity: 0;
+  transition: stroke-dashoffset 0.5s ease 0.2s, opacity 0.25s ease 0.16s;
+}
+.is-pouring-stage .pour-stream-core,
+.is-pouring-stage .pour-stream-glow {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.is-pouring-stage .pour-stream-glow {
+  opacity: 0.32;
+}
+.pour-droplet {
+  opacity: 0;
+  transform-origin: center;
+}
+.is-pouring-stage .pour-droplet {
+  animation: greenDropSplash 0.75s ease-in-out 0.35s infinite;
+}
+@keyframes greenDropSplash {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.6); }
+  50% { opacity: 1; transform: translateY(0) scale(1.2); }
+  100% { opacity: 0; transform: translateY(4px) scale(0.7); }
+}
+.pour-liquid {
+  transform-origin: 74px 106px;
+  transform: scaleY(0.28);
+  opacity: 0.65;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.4s ease 0.25s;
+}
+.pour-liquid-top {
+  opacity: 0.45;
+  transform: translateY(15px);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.4s ease 0.25s;
+}
+.is-pouring-stage .pour-liquid,
+.has-poured-stage .pour-liquid {
+  transform: scaleY(1);
+  opacity: 1;
+}
+.is-pouring-stage .pour-liquid-top,
+.has-poured-stage .pour-liquid-top {
+  transform: translateY(0);
+  opacity: 1;
+}
+.pour-steam {
+  opacity: 0;
+}
+.is-pouring-stage .pour-steam,
+.has-poured-stage .pour-steam {
+  animation: greenCoffeeSteam 2.1s ease-in-out infinite;
+}
+.pour-steam--2 { animation-delay: 0.55s !important; }
+.pour-steam--3 { animation-delay: 1.1s !important; }
+
+.saudi-dallah-stage--interactive {
+  width: 100%;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.saudi-dallah-stage--interactive:hover {
+  border-color: rgba(201, 255, 24, 0.6);
+  transform: translateY(-2px);
+}
+.saudi-dallah-stage--interactive .siffah-pour-svg {
+  width: min(320px, 100%);
+}
+.saudi-stage-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(201, 255, 24, 0.14);
+  border: 1px solid rgba(201, 255, 24, 0.45);
+  color: #c9ff18;
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0 !important;
+}
+
+/* === Hero Quick Stats & Project Category Filters === */
+.hero-quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.hero-quick-stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(201, 255, 24, 0.22);
+  backdrop-filter: blur(8px);
+}
+.hero-quick-stats strong {
+  color: #c9ff18;
+  font-family: 'Manrope', 'Cairo', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.hero-quick-stats span {
+  color: #dce0d0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.work-filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  margin-top: 28px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.work-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+.work-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 14, 12, 0.22);
+  background: transparent;
+  color: #0d0e0c;
+  font-family: 'Cairo', 'Manrope', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  letter-spacing: 0 !important;
+  transition: all 0.2s ease;
+}
+.work-filter-btn span {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(13, 14, 12, 0.1);
+  font-size: 0.72rem;
+}
+.work-filter-btn.is-active,
+.work-filter-btn:hover {
+  background: #0d0e0c;
+  border-color: #0d0e0c;
+  color: #c9ff18;
+}
+.work-filter-btn.is-active span {
+  background: rgba(201, 255, 24, 0.2);
+  color: #c9ff18;
+}
+.work-reel-media {
+  position: relative;
+}
+.work-reel-cat {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 14, 12, 0.78);
+  border: 1px solid rgba(201, 255, 24, 0.35);
+  color: #c9ff18;
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+.work-reel-card.is-hidden {
+  display: none !important;
+}
+.mobile-swipe-hint {
+  display: none;
+}
+
+/* === Dynamic, App-Like Interactive Mobile Layout (No Boring Vertical Stacking!) === */
+@media (max-width: 768px) {
+  .quick-whatsapp {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 14px !important;
+    right: auto !important;
+  }
+  .saudi-dallah-btn {
+    top: auto !important;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+    width: auto !important;
+    height: 52px !important;
+    padding: 0 14px 0 8px !important;
+    gap: 6px;
+    border-radius: 999px !important;
+    border: 1.5px solid #c9ff18 !important;
+    background: linear-gradient(135deg, #1b2213 0%, #0d0f0b 100%) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(201, 255, 24, 0.28) !important;
+    transform: none !important;
+  }
+  .saudi-dallah-svg-char {
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0;
+  }
+  .saudi-dallah-btn__badge {
+    display: none !important;
+  }
+  .saudi-dallah-btn__mobile-label {
+    display: inline-block !important;
+    color: #f5f5f0;
+    font-family: 'Cairo', 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+    letter-spacing: 0 !important;
+  }
+  .siffah-concierge {
+    right: 12px !important;
+    left: 12px !important;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-height: 76svh !important;
+  }
+  .siffah-concierge__messages {
+    max-height: 195px !important;
+  }
+
+  .mobile-swipe-hint {
+    display: block;
+    margin: 14px 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4f5920;
+  }
+  .mobile-swipe-hint--dark {
+    color: #c9ff18;
+    opacity: 0.9;
+  }
+
+  .hero-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .hero-quick-stats > div {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border-radius: 16px;
+  }
+  .hero-quick-stats strong {
+    font-size: 1.1rem;
+  }
+  .hero-quick-stats span {
+    font-size: 0.68rem;
+  }
+
+  /* Section Spacing Tighter & Punchier on Mobile */
+  .intro-section,
+  .services-section,
+  .work-section,
+  .partners-section,
+  .home-contact {
+    padding: 58px 5vw !important;
+  }
+
+  /* Services: Horizontal Swipeable Visual Card Deck instead of boring stacked rows */
+  .services-list {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 14px !important;
+    margin-top: 18px !important;
+    padding: 6px 2px 14px !important;
+    border-top: 0 !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .services-list::-webkit-scrollbar {
+    display: none;
+  }
+  .service-row {
+    flex: 0 0 80vw !important;
+    scroll-snap-align: start;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    min-height: auto !important;
+    padding: 16px !important;
+    border: 1px solid rgba(201, 255, 24, 0.22) !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, #171b12 0%, #0f110d 100%) !important;
+    position: relative;
+  }
+  .service-row > span {
+    position: absolute;
+    top: 24px;
+    inset-inline-start: 24px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #c9ff18;
+    color: #0d0e0c !important;
+    font-weight: 800 !important;
+  }
+  .service-thumb {
+    width: 100% !important;
+    height: 155px !important;
+    opacity: 1 !important;
+    filter: none !important;
+    border-radius: 14px !important;
+  }
+  .service-row h3 {
+    font-size: 1.35rem !important;
+    color: #f5f5f0 !important;
+  }
+  .service-row p {
+    font-size: 0.86rem !important;
+    line-height: 1.8 !important;
+  }
+  .service-row > svg {
+    margin-top: auto;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 10px !important;
+    border-color: rgba(201, 255, 24, 0.45) !important;
+    color: #c9ff18 !important;
+  }
+
+  /* Work Showcase: Horizontal Swipeable Snap Reel instead of 31 endlessly stacked cards! */
+  .work-grid-reel {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 14px !important;
+    margin-top: 16px !important;
+    padding: 4px 2px 14px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .work-grid-reel::-webkit-scrollbar {
+    display: none;
+  }
+  .work-reel-card {
+    flex: 0 0 78vw !important;
+    scroll-snap-align: start;
+    padding: 10px !important;
+    border-radius: 20px !important;
+    background: #ffffff;
+    border: 1px solid rgba(13, 14, 12, 0.1);
+    box-shadow: 0 10px 26px rgba(13, 14, 12, 0.08);
+  }
+  .work-reel-media {
+    border-radius: 14px !important;
+  }
+  .work-reel-card h3 {
+    padding: 4px 4px 2px;
+    font-size: 1rem !important;
+    color: #0d0e0c !important;
+  }
+
+  /* Partners: Compact Horizontal 2-Row Swipe Strip */
+  .partner-grid {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, 92px) !important;
+    grid-auto-columns: 140px !important;
+    grid-template-columns: none !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    margin-top: 24px !important;
+    padding-bottom: 10px !important;
+    border: 0 !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .partner-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .partner-logo {
+    min-height: 92px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    background: #141711 !important;
+  }
+  .partner-logo img {
+    padding: 18px !important;
+    filter: brightness(1.05) !important;
+  }
+}

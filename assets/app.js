@@ -126,12 +126,47 @@
   // 7. Interactive Edge-Docked Saudi Dallah (Glides along right margin without covering text + pours green Saudi coffee + Site Assistant)
   const dallahBtn = document.getElementById('siffah-dallah-btn');
   const concierge = document.getElementById('siffah-concierge');
+  const conciergeStage = document.getElementById('siffah-concierge-stage');
+  const pagePourStage = document.getElementById('saudi-page-pour');
   const msgBox = document.getElementById('siffah-concierge-messages');
   const chipsBox = document.getElementById('siffah-concierge-chips');
   const formEl = document.getElementById('siffah-concierge-form');
   const inputEl = document.getElementById('siffah-concierge-input');
   const closeBtn = document.getElementById('siffah-concierge-close');
   const pourAgainBtn = document.getElementById('siffah-pour-again');
+
+  // Interactive project category filters on Work showcase
+  document.querySelectorAll('.work-filter-bar').forEach((bar) => {
+    const reel = bar.parentElement?.querySelector('.work-grid-reel');
+    if (!reel) return;
+    const buttons = bar.querySelectorAll('.work-filter-btn');
+    const cards = reel.querySelectorAll('.work-reel-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          card.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+        });
+        reel.scrollTo({ left: 0, behavior: 'smooth' });
+      });
+    });
+  });
+
+  // Helper to play visible green-coffee pouring animation on any stage element
+  const playStagePour = (el) => {
+    if (!el) return;
+    el.classList.remove('is-pouring-stage');
+    void el.offsetWidth;
+    el.classList.add('is-pouring-stage', 'has-poured-stage');
+    window.clearTimeout(el._pourT);
+    el._pourT = window.setTimeout(() => el.classList.remove('is-pouring-stage'), 2400);
+  };
+
+  if (pagePourStage) {
+    pagePourStage.addEventListener('click', () => playStagePour(pagePourStage));
+  }
 
   if (dallahBtn && concierge && msgBox && chipsBox && formEl && inputEl) {
     const isEn = dallahBtn.getAttribute('data-locale') === 'en';
@@ -176,11 +211,22 @@
       void dallahBtn.offsetWidth;
       dallahBtn.classList.add('is-pouring');
       dallahBtn.classList.add('has-poured');
+      playStagePour(conciergeStage);
       window.clearTimeout(pourTimer);
       pourTimer = window.setTimeout(() => {
         dallahBtn.classList.remove('is-pouring');
-      }, 2100);
+      }, 2400);
     };
+
+    if (conciergeStage) {
+      conciergeStage.addEventListener('click', () => triggerGreenCoffeePour());
+      conciergeStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerGreenCoffeePour();
+        }
+      });
+    }
 
     const addMessage = (role, text, links = []) => {
       const div = document.createElement('div');
