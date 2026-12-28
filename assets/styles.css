@@ -1714,3 +1714,10 @@
     padding-bottom: 104px !important;
   }
 }
+
+/* Header: keep a gap between the last menu link and the language button on laptops */
+@media (min-width: 1025px) {
+  .site-header {
+    column-gap: clamp(14px, 1.5vw, 28px);
+  }
+}
