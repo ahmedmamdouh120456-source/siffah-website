@@ -224,16 +224,14 @@
     return Math.round(open * (total - 1));
   });
 
-  // 7. Interactive Edge-Docked Saudi Dallah (Glides along right margin without covering text + pours green Saudi coffee + Site Assistant)
-  const dallahBtn = document.getElementById('siffah-dallah-btn');
+  // 7. Site assistant: the finger heart button and its chat panel
+  const assistantBtn = document.getElementById('siffah-dallah-btn');
   const concierge = document.getElementById('siffah-concierge');
-  const conciergeStage = document.getElementById('siffah-concierge-stage');
   const msgBox = document.getElementById('siffah-concierge-messages');
   const chipsBox = document.getElementById('siffah-concierge-chips');
   const formEl = document.getElementById('siffah-concierge-form');
   const inputEl = document.getElementById('siffah-concierge-input');
   const closeBtn = document.getElementById('siffah-concierge-close');
-  const pourAgainBtn = document.getElementById('siffah-pour-again');
 
   // Interactive project category filters on Work showcase
   document.querySelectorAll('.work-filter-bar').forEach((bar) => {
@@ -273,16 +271,6 @@
     });
   }
 
-  // Helper to play visible green-coffee pouring animation on any stage element
-  const playStagePour = (el) => {
-    if (!el) return;
-    el.classList.remove('is-pouring-stage');
-    void el.offsetWidth;
-    el.classList.add('is-pouring-stage', 'has-poured-stage');
-    window.clearTimeout(el._pourT);
-    el._pourT = window.setTimeout(() => el.classList.remove('is-pouring-stage'), 2400);
-  };
-
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
     document.querySelectorAll('.dual-cta-btn').forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
@@ -297,36 +285,11 @@
     });
   }
 
-  if (dallahBtn && concierge && msgBox && chipsBox && formEl && inputEl) {
-    const isEn = dallahBtn.getAttribute('data-locale') === 'en';
+  if (assistantBtn && concierge && msgBox && chipsBox && formEl && inputEl) {
+    const isEn = assistantBtn.getAttribute('data-locale') === 'en';
     const storeUrl = isEn ? 'https://store.siffah.com/en' : 'https://store.siffah.com/ar';
     const prefix = isEn ? '/en' : '';
-    let pourTimer = 0;
     let initialized = false;
-
-    // Keep Dallah anchored cleanly at bottom-right (no mid-page overlap over Arabic copy)
-
-    const triggerGreenCoffeePour = () => {
-      dallahBtn.classList.remove('is-pouring');
-      void dallahBtn.offsetWidth;
-      dallahBtn.classList.add('is-pouring');
-      dallahBtn.classList.add('has-poured');
-      playStagePour(conciergeStage);
-      window.clearTimeout(pourTimer);
-      pourTimer = window.setTimeout(() => {
-        dallahBtn.classList.remove('is-pouring');
-      }, 2400);
-    };
-
-    if (conciergeStage) {
-      conciergeStage.addEventListener('click', () => triggerGreenCoffeePour());
-      conciergeStage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          triggerGreenCoffeePour();
-        }
-      });
-    }
 
     const addMessage = (role, text, links = []) => {
       const div = document.createElement('div');
@@ -374,19 +337,6 @@
       const q = String(raw || '').trim().toLowerCase();
       if (!q) return;
       addMessage('user', raw);
-
-      // Coffee / hospitality interaction
-      if (/قهو|فنجال|دل[ةه]|صب|coffee|pour|dallah|qahwa/.test(q)) {
-        triggerGreenCoffeePour();
-        addMessage(
-          'bot',
-          isEn
-            ? 'Fresh Saudi coffee with cardamom & saffron poured right for you! ☕✨ How can Siffah help elevate your brand today?'
-            : 'أبشر! صبّينا لك فنجال قهوة سعودية بالهيل والزعفران ☕✨ سمّ وش المشروع اللي ودّك نبدأ فيه سوا؟',
-          [{ label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl }]
-        );
-        return;
-      }
 
       // Store / Pricing / Packages / Order
       if (/متجر|سعر|اسعار|أسعار|باق|طلب|شراء|بكم|كم|store|price|pricing|package|order|buy/.test(q)) {
@@ -521,34 +471,24 @@
     const toggleConcierge = (forceState) => {
       const open = typeof forceState === 'boolean' ? forceState : !concierge.classList.contains('is-open');
       concierge.classList.toggle('is-open', open);
-      dallahBtn.classList.toggle('is-open', open);
-      dallahBtn.setAttribute('aria-expanded', String(open));
+      assistantBtn.classList.toggle('is-open', open);
+      assistantBtn.setAttribute('aria-expanded', String(open));
       if (open) {
-        triggerGreenCoffeePour();
         if (!initialized) {
           initialized = true;
           addMessage(
             'bot',
             isEn
-              ? 'Welcome to Siffah! ☕ We just poured you a cup of Saudi coffee. Pick a package yourself in Siffah Store or ask me anything about our Riyadh studio.'
-              : 'ارحب في صِفّة! ☕ صبّينا لك فنجال قهوة سعودية بالهيل والزعفران. سمّ.. تبي تختار باقتك بنفسك من متجر صِفّة، أو تسألني عن خدماتنا وشغلنا؟',
+              ? 'Welcome to Siffah! Pick a package yourself in Siffah Store, or ask me about our services, prices and work.'
+              : 'حياك الله في صِفّة! تقدر تختار باقتك بنفسك من متجر صِفّة، أو تسألني عن خدماتنا وأسعارنا وشغلنا.',
             [{ label: isEn ? 'Choose in Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl }]
           );
         }
       }
     };
 
-    dallahBtn.addEventListener('click', () => toggleConcierge());
+    assistantBtn.addEventListener('click', () => toggleConcierge());
     closeBtn?.addEventListener('click', () => toggleConcierge(false));
-    pourAgainBtn?.addEventListener('click', () => {
-      triggerGreenCoffeePour();
-      addMessage(
-        'bot',
-        isEn
-          ? 'Another fresh cup of Saudi coffee poured with warmth from Riyadh! ☕✨'
-          : 'سمّ.. فنجال قهوة ثاني بالعافية من قلب الرياض ☕✨'
-      );
-    });
     formEl.addEventListener('submit', (event) => {
       event.preventDefault();
       const val = inputEl.value.trim();

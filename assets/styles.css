@@ -24,33 +24,6 @@
   vertical-align: -3px;
   color: var(--accent);
 }
-.saudi-dallah-svg {
-  width: min(320px, 100%);
-  height: auto;
-  overflow: visible;
-}
-.saudi-dallah-steam {
-  animation: siffahSteam 3.6s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-.saudi-dallah-steam--2 {
-  animation-delay: 1.1s;
-}
-.saudi-dallah-steam--3 {
-  animation-delay: 2.1s;
-}
-@keyframes siffahSteam {
-  0% { opacity: 0; transform: translateY(8px) scaleY(0.9); }
-  45% { opacity: 0.9; transform: translateY(-4px) scaleY(1.04); }
-  100% { opacity: 0; transform: translateY(-16px) scaleY(1.1); }
-}
-
-@media (max-width: 900px) {
-  .saudi-dallah-svg {
-    width: min(260px, 85%);
-  }
-}
-
 /* === Arabic RTL Typography Breathing Room (Fix Tight/Overlapping Letters & Lines) === */
 .site-shell[dir='rtl'],
 .site-shell[dir='rtl'] h1,
@@ -215,8 +188,7 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.saudi-dallah-btn:hover .saudi-dallah-btn__toast,
-.saudi-dallah-btn.is-pouring .saudi-dallah-btn__toast {
+.saudi-dallah-btn:hover .saudi-dallah-btn__toast {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
@@ -229,57 +201,6 @@
   height: 68px;
   display: block;
   overflow: visible;
-}
-.dallah-pot-group {
-  transform-origin: 68px 58px;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: dallahGentleFloat 3.4s ease-in-out infinite;
-}
-.saudi-dallah-btn.is-pouring .dallah-pot-group {
-  animation: none;
-  transform: rotate(-28deg) translate(-5px, -3px);
-}
-.dallah-green-stream {
-  stroke-dasharray: 46;
-  stroke-dashoffset: 46;
-  opacity: 0;
-  transition: stroke-dashoffset 0.45s ease 0.18s, opacity 0.2s ease 0.15s;
-}
-.saudi-dallah-btn.is-pouring .dallah-green-stream {
-  stroke-dashoffset: 0;
-  opacity: 1;
-}
-.dallah-finjal-liquid {
-  transform-origin: 24px 96px;
-  transform: scaleY(0.18);
-  opacity: 0.45;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.35s ease 0.25s;
-}
-.saudi-dallah-btn.is-pouring .dallah-finjal-liquid,
-.saudi-dallah-btn.has-poured .dallah-finjal-liquid {
-  transform: scaleY(1);
-  opacity: 1;
-}
-.dallah-steam-line {
-  opacity: 0;
-  transform: translateY(4px);
-}
-.saudi-dallah-btn.is-pouring .dallah-steam-line,
-.saudi-dallah-btn.has-poured .dallah-steam-line {
-  animation: greenCoffeeSteam 2s ease-in-out infinite;
-}
-.dallah-steam-line--2 {
-  animation-delay: 0.7s !important;
-}
-
-@keyframes dallahGentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3.5px); }
-}
-@keyframes greenCoffeeSteam {
-  0% { opacity: 0; transform: translateY(4px); }
-  45% { opacity: 0.95; transform: translateY(-4px); }
-  100% { opacity: 0; transform: translateY(-11px); }
 }
 
 /* === Interactive Siffah Concierge Panel === */
@@ -323,14 +244,6 @@
   align-items: center;
   gap: 10px;
 }
-.siffah-concierge__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c9ff18;
-  box-shadow: 0 0 10px #c9ff18;
-  flex-shrink: 0;
-}
 .siffah-concierge__title {
   margin: 0;
   font-size: 0.94rem;
@@ -350,7 +263,6 @@
   align-items: center;
   gap: 6px;
 }
-.siffah-concierge__pour,
 .siffah-concierge__close {
   display: inline-flex;
   align-items: center;
@@ -374,10 +286,6 @@
   color: #d5d8cc;
   border-color: rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
-}
-.siffah-concierge__pour:hover {
-  background: #c9ff18;
-  color: #0d0e0c;
 }
 .siffah-concierge__close:hover {
   background: rgba(255, 255, 255, 0.14);
@@ -594,99 +502,6 @@
 .saudi-dallah-btn__mobile-label {
   display: none;
 }
-.siffah-concierge__stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 14px 8px;
-  background: radial-gradient(circle at 50% 45%, #1c2414 0%, #0d100a 85%);
-  border-bottom: 1px solid rgba(201, 255, 24, 0.16);
-  cursor: pointer;
-}
-.siffah-concierge__stage-hint {
-  margin-top: 2px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #c9ff18;
-  letter-spacing: 0 !important;
-  opacity: 0.9;
-}
-.siffah-pour-svg {
-  width: 225px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.pour-dallah-group {
-  transform-origin: 168px 66px;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: dallahGentleFloat 3.4s ease-in-out infinite;
-}
-.is-pouring-stage .pour-dallah-group {
-  animation: none;
-  transform: rotate(-28deg) translate(-12px, -6px);
-}
-.pour-stream-core,
-.pour-stream-glow {
-  stroke-dasharray: 72;
-  stroke-dashoffset: 72;
-  opacity: 0;
-  transition: stroke-dashoffset 0.5s ease 0.2s, opacity 0.25s ease 0.16s;
-}
-.is-pouring-stage .pour-stream-core,
-.is-pouring-stage .pour-stream-glow {
-  stroke-dashoffset: 0;
-  opacity: 1;
-}
-.is-pouring-stage .pour-stream-glow {
-  opacity: 0.32;
-}
-.pour-droplet {
-  opacity: 0;
-  transform-origin: center;
-}
-.is-pouring-stage .pour-droplet {
-  animation: greenDropSplash 0.75s ease-in-out 0.35s infinite;
-}
-@keyframes greenDropSplash {
-  0% { opacity: 0; transform: translateY(-10px) scale(0.6); }
-  50% { opacity: 1; transform: translateY(0) scale(1.2); }
-  100% { opacity: 0; transform: translateY(4px) scale(0.7); }
-}
-.pour-liquid {
-  transform-origin: 74px 106px;
-  transform: scaleY(0.28);
-  opacity: 0.65;
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.4s ease 0.25s;
-}
-.pour-liquid-top {
-  opacity: 0.45;
-  transform: translateY(15px);
-  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.4s ease 0.25s;
-}
-.is-pouring-stage .pour-liquid,
-.has-poured-stage .pour-liquid {
-  transform: scaleY(1);
-  opacity: 1;
-}
-.is-pouring-stage .pour-liquid-top,
-.has-poured-stage .pour-liquid-top {
-  transform: translateY(0);
-  opacity: 1;
-}
-.pour-steam {
-  opacity: 0;
-}
-.is-pouring-stage .pour-steam,
-.has-poured-stage .pour-steam {
-  animation: greenCoffeeSteam 2.1s ease-in-out infinite;
-}
-.pour-steam--2 { animation-delay: 0.55s !important; }
-.pour-steam--3 { animation-delay: 1.1s !important; }
-
 /* === Hero Quick Stats & Project Category Filters === */
 .hero-quick-stats {
   display: flex;
@@ -1005,25 +820,7 @@
 
 /* === Awwwards-Grade Kinetic Animations & Dallah Centerpiece Choreography === */
 
-/* 1. Hero Floating Architectural Dallah Orbit Emblem (Subtle Luxury Backdrop) */
-.hero-dallah-orbit {
-  position: absolute;
-  top: 16%;
-  inset-inline-end: 6vw;
-  z-index: 0;
-  width: clamp(190px, 24vw, 340px);
-  height: clamp(190px, 24vw, 340px);
-  pointer-events: none;
-  opacity: 0.42;
-  will-change: transform;
-  transform: translate3d(0, calc(var(--scroll-progress, 0) * -140px), 0);
-}
-.hero-dallah-orbit svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
+/
 .orbit-ring-slow {
   transform-origin: 160px 160px;
   animation: siffahSpinSlow 32s linear infinite;
@@ -1032,19 +829,10 @@
   transform-origin: 160px 160px;
   animation: siffahSpinSlow 22s linear reverse infinite;
 }
-.hero-dallah-silhouette {
-  animation: dallahLuxuryBreath 5s ease-in-out infinite;
-  transform-origin: 160px 165px;
-}
 @keyframes siffahSpinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-@keyframes dallahLuxuryBreath {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-9px) scale(1.025); }
-}
-
 /* 2. Infinite Kinetic Editorial Marquee Ribbon */
 .siffah-marquee {
   position: relative;
@@ -1127,13 +915,6 @@
 }
 
 @media (max-width: 768px) {
-  .hero-dallah-orbit {
-    top: 10%;
-    inset-inline-end: -24px;
-    width: 170px;
-    height: 170px;
-    opacity: 0.28;
-  }
   .siffah-marquee {
     padding: 13px 0;
   }
@@ -1145,7 +926,6 @@
 @media (prefers-reduced-motion: reduce) {
 .orbit-ring-slow,
 .orbit-ring-rev,
-.hero-dallah-silhouette,
 .siffah-marquee__track {
     animation: none !important;
   }
@@ -1741,12 +1521,10 @@
   transform-origin: 55px 21px;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.saudi-dallah-btn:hover .finger-heart,
-.saudi-dallah-btn.is-pouring .finger-heart {
+.saudi-dallah-btn:hover .finger-heart {
   transform: rotate(-7deg);
 }
-.saudi-dallah-btn:hover .finger-heart__love,
-.saudi-dallah-btn.is-pouring .finger-heart__love {
+.saudi-dallah-btn:hover .finger-heart__love {
   transform: scale(1.22);
 }
 .saudi-dallah-btn__toast {
@@ -2642,4 +2420,11 @@
     padding: 14px 20px 92px;
     font-size: clamp(1.9rem, 10vw, 3.2rem);
   }
+}
+
+/* === Assistant panel: finger heart in the head === */
+.siffah-concierge__mark {
+  flex: none;
+  width: 34px;
+  height: 40px;
 }
