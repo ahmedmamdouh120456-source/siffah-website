@@ -2641,3 +2641,69 @@
   padding-bottom: 56px;
 }
 
+/* === Inner pages: headline beside a picture === */
+@media (min-width: 901px) {
+  .interior-hero--pic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5vw;
+    padding-top: 150px;
+    padding-bottom: 60px;
+  }
+  .interior-hero--pic h1 {
+    font-size: clamp(2.8rem, 4.9vw, 5.6rem);
+  }
+}
+.interior-hero--pic .statement-row {
+  margin-top: 28px;
+}
+.interior-hero--pic .interior-intro {
+  margin: 28px 0 0;
+  max-width: 54ch;
+}
+.interior-hero__pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+@media (max-width: 900px) {
+  .interior-hero__pic {
+    margin-top: 40px;
+  }
+  .interior-hero--pic {
+    padding-bottom: 28px;
+  }
+}
+
+/* === Category pages on a phone: every project is visible, two in a row === */
+@media (max-width: 768px) {
+  .portfolio-section .work-grid-reel {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px !important;
+    overflow: visible !important;
+  }
+  .portfolio-section .work-reel-card {
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0 !important;
+    background: none;
+    box-shadow: none;
+  }
+  .portfolio-section .work-reel-media {
+    border-radius: 6px !important;
+  }
+  .portfolio-section .work-reel-card h3 {
+    margin-top: 10px;
+    padding: 0;
+    color: #f2f2eb !important;
+  }
+  .portfolio-section .work-reel-card p {
+    padding: 0;
+    color: #b9bab2;
+    opacity: 1;
+  }
+}
+
