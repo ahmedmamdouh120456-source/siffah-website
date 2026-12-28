@@ -2784,6 +2784,16 @@
   }
 }
 
+/* === Closing call on inner pages: same weight as the home headlines === */
+.site-shell[dir='rtl'] .slim-cta h2 {
+  font-weight: 800;
+  text-wrap: balance;
+}
+.slim-cta p {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
 /* === About: work strip, and one lime section instead of two in a row === */
 .about-hero {
   min-height: 0;
@@ -2912,3 +2922,38 @@
   }
 }
 
+/* === English closing call: the same display face as the other English headlines === */
+.site-shell[dir='ltr'] .slim-cta h2,
+.site-shell[dir='ltr'] .next-project__text strong {
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.site-shell[dir='ltr'] .slim-cta h2 {
+  max-width: 24ch;
+  margin-inline: auto;
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  text-wrap: balance;
+}
+.site-shell[dir='ltr'] .next-project__text strong {
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+}
+
+/* === Tablet: menu button at the end of the header, service captions stacked === */
+@media (min-width: 701px) and (max-width: 1024px) {
+  .menu-trigger {
+    order: 3;
+  }
+  .header-actions {
+    margin-inline-start: auto;
+    margin-inline-end: 10px;
+  }
+  .service-tile > div:last-child {
+    grid-template-columns: 34px minmax(0, 1fr) 26px;
+  }
+  .service-tile > div:last-child p {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
