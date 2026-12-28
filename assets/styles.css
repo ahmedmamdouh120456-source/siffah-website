@@ -2495,3 +2495,12 @@
     min-height: 0;
   }
 }
+
+/* === Home services: pictures in colour === */
+.services-list .service-thumb {
+  opacity: 1;
+  filter: none;
+}
+.services-list .service-row {
+  min-height: 150px;
+}
