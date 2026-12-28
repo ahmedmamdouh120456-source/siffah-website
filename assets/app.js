@@ -123,6 +123,84 @@
     }
   }
 
+  // 6b. Home hero: scroll scrubs the frames of a man pouring coffee (static picture on reduced motion or Save-Data)
+  const pourHero = document.querySelector('[data-pour]');
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (pourHero && !reducedMotion && !saveData) {
+    const scene = pourHero.querySelector('.pour-scene');
+    const canvas = scene.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const words = pourHero.querySelectorAll('h1 strong');
+    const total = Number(pourHero.getAttribute('data-frames'));
+    const folder = `/assets/pour/${isMobile ? 'm' : 'd'}/`;
+    const frames = [];
+    let shown = 0;
+    let drawn = null;
+    let ticking = false;
+    pourHero.classList.add('is-live');
+
+    const target = () => {
+      const room = pourHero.offsetHeight - window.innerHeight;
+      return Math.min(Math.max(-pourHero.getBoundingClientRect().top / room, 0), 1);
+    };
+    const nearest = (index) => {
+      for (let d = 0; d < total; d += 1) {
+        if (frames[index - d]) return frames[index - d];
+        if (frames[index + d]) return frames[index + d];
+      }
+      return null;
+    };
+    const paint = () => {
+      const img = nearest(Math.round(shown * (total - 1)));
+      if (img && img !== drawn) {
+        if (canvas.width !== img.naturalWidth) {
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        drawn = img;
+        scene.classList.add('is-drawn');
+      }
+      // Coffee flows between 0.2 and 0.86 of the scroll; the words share that stretch
+      const poured = Math.min(Math.max((shown - 0.2) / 0.66, 0), 1) * words.length;
+      words.forEach((word, i) => {
+        word.style.setProperty('--fill', `${(Math.min(Math.max(poured - i, 0), 1) * 100).toFixed(1)}%`);
+      });
+      pourHero.classList.toggle('is-pouring', shown > 0.04);
+    };
+    const step = () => {
+      const goal = target();
+      shown += (goal - shown) * 0.2;
+      if (Math.abs(goal - shown) < 0.002) shown = goal;
+      paint();
+      ticking = shown !== goal;
+      if (ticking) window.requestAnimationFrame(step);
+    };
+    const wake = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(step);
+    };
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake);
+
+    // Coarse frames first, so scrolling works before everything has arrived
+    const order = [];
+    [8, 4, 2, 1].forEach((gap) => {
+      for (let i = 0; i < total; i += gap) if (!order.includes(i)) order.push(i);
+    });
+    if (!order.includes(total - 1)) order.push(total - 1);
+    const next = () => {
+      const i = order.shift();
+      if (i === undefined) return;
+      const img = new Image();
+      img.src = `${folder}${String(i).padStart(2, '0')}.webp`;
+      img.decode().then(() => { frames[i] = img; wake(); }, () => {}).then(next);
+    };
+    for (let lane = 0; lane < 6; lane += 1) next();
+  }
+
   // 7. Interactive Edge-Docked Saudi Dallah (Glides along right margin without covering text + pours green Saudi coffee + Site Assistant)
   const dallahBtn = document.getElementById('siffah-dallah-btn');
   const concierge = document.getElementById('siffah-concierge');

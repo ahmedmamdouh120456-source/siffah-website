@@ -1730,6 +1730,171 @@
   }
 }
 
+/* === Home hero: a 3D dallah pours into the cup as the visitor scrolls === */
+.home-hero.pour-hero {
+  display: block;
+  min-height: 0 !important;
+  padding: 0;
+  overflow: visible !important;
+  background: #0d0e0c !important;
+}
+.home-hero.pour-hero.is-live {
+  height: 320vh;
+  height: 320svh;
+}
+.pour-hero::before,
+.pour-hero::after {
+  display: none;
+}
+.pour-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 2vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 112px max(7vw, 116px) 20px;
+  overflow: hidden;
+}
+.pour-scene {
+  order: 2;
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100svh - 142px) / 1.12));
+  aspect-ratio: 1000 / 1120;
+  -webkit-mask-image: linear-gradient(#000 86%, transparent 100%);
+  mask-image: linear-gradient(#000 86%, transparent 100%);
+}
+.pour-scene img,
+.pour-scene canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pour-scene.is-drawn img {
+  visibility: hidden;
+}
+.pour-hero .hero-copy {
+  margin: 0;
+  padding-bottom: 76px;
+  max-width: none;
+}
+.site-shell[dir='ltr'] .pour-hero .hero-copy h1 {
+  letter-spacing: 0.005em;
+  line-height: 0.96;
+}
+.pour-hero .hero-copy h1 {
+  margin-block: 14px 28px;
+  font-size: clamp(2.9rem, min(7.4vw, 10svh), 7.2rem);
+}
+/* The words fill from the bottom while the cup fills */
+.pour-hero .hero-copy h1 strong,
+.pour-hero .hero-copy h1 strong:nth-child(n) {
+  --fill: 0%;
+  width: fit-content;
+  margin-inline: 0;
+  color: #f5f5f0;
+  -webkit-text-stroke: 0 !important;
+  background: linear-gradient(to top, var(--accent) var(--fill), #f5f5f0 var(--fill));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pour-hero .hero-actions {
+  gap: 14px 18px;
+}
+.pour-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #d9ddce;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.pour-hint svg {
+  width: 18px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.pour-hero:not(.is-live) .pour-hint,
+.pour-hero.is-pouring .pour-hint {
+  opacity: 0;
+}
+@media (max-width: 1100px) {
+  .pour-stage {
+    padding-inline: 5vw;
+  }
+}
+@media (max-width: 768px) {
+  .home-hero.pour-hero.is-live {
+    height: 280vh;
+    height: 280svh;
+  }
+  .pour-stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: 80px 20px 84px;
+  }
+  .pour-scene {
+    order: 0;
+    width: min(100%, calc((100svh - 520px) / 1.12));
+    min-width: 210px;
+  }
+  .pour-hero .hero-copy h1,
+  .site-shell .pour-hero .hero-copy h1 {
+    flex-flow: row wrap;
+    align-items: baseline;
+    column-gap: 0.32em;
+    margin-block: 8px 16px;
+    font-size: clamp(1.7rem, 8.8vw, 2.5rem);
+  }
+  .pour-hero .hero-copy h1 span {
+    flex-basis: 100%;
+    margin-bottom: 0 !important;
+    font-size: 0.5em;
+  }
+  .pour-hero .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .pour-hero .hero-copy {
+    padding-bottom: 0;
+  }
+  .site-shell .pour-hero .hero-copy h1 strong:nth-child(n) {
+    margin: 0;
+  }
+  .pour-hero .hero-quick-stats {
+    margin-top: 16px;
+  }
+  /* sits between the WhatsApp and dallah buttons */
+  .pour-hint {
+    right: 146px;
+    left: 70px;
+    bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 768px) and (max-height: 740px), (min-width: 769px) and (max-width: 1100px) and (max-height: 900px) {
+  .pour-hero .hero-quick-stats {
+    display: none;
+  }
+}
+
 /* === Assistant button: finger-heart icon === */
 .finger-heart [stroke="none"],
 .finger-heart__love {
@@ -1772,5 +1937,327 @@
   .finger-heart,
   .finger-heart__love {
     transition: none;
+  }
+}
+
+/* === Home hero: headline, links and numbers over the picture === */
+.hero-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #d9ddce;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.hero-ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-place .hero-ico {
+  color: var(--accent);
+}
+.site-shell .pour-hero .hero-copy h1 span {
+  margin-bottom: 0.1em;
+  color: #f5f5f0;
+  font-family: inherit;
+  font-size: 0.42em;
+  font-weight: 700;
+}
+/* the three words start on one edge and grow like steps */
+.site-shell .pour-hero .hero-copy h1 strong:nth-child(n) {
+  margin-inline: 0;
+  white-space: nowrap;
+}
+.site-shell .pour-hero .hero-actions a:nth-child(n) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid rgba(245, 245, 240, 0.28);
+  border-radius: 14px;
+  background: rgba(13, 14, 12, 0.5);
+  color: #f5f5f0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.site-shell .pour-hero .hero-actions a:first-child {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0d0e0c;
+}
+.site-shell .pour-hero .hero-actions a:hover {
+  border-color: var(--accent);
+}
+.site-shell .pour-hero .hero-actions a .hero-ico {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  transform: none;
+}
+.pour-hero .hero-actions {
+  gap: 10px;
+}
+.site-shell .pour-hero .hero-quick-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-top: 26px;
+}
+.site-shell .pour-hero .hero-quick-stats > div {
+  display: block;
+  min-width: 0;
+  padding: 0 22px;
+  border: 0;
+  border-inline-start: 1px solid rgba(245, 245, 240, 0.2);
+  border-radius: 0;
+  background: none;
+  text-align: start;
+}
+.site-shell .pour-hero .hero-quick-stats > div:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.site-shell .pour-hero .hero-quick-stats strong {
+  display: block;
+  direction: ltr;
+  width: fit-content;
+  color: #f5f5f0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.site-shell .pour-hero .hero-quick-stats span {
+  color: #c3c8b6;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .pour-scene {
+    width: min(100%, calc((100svh - 600px) / 1.12));
+  }
+  .site-shell .pour-hero .hero-copy h1 {
+    display: block;
+    font-size: clamp(2.1rem, 11vw, 3rem);
+  }
+  .site-shell .pour-hero .hero-actions a:nth-child(n) {
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 0.9rem;
+  }
+  .site-shell .pour-hero .hero-quick-stats > div {
+    padding: 0 14px;
+  }
+  .site-shell .pour-hero .hero-quick-stats strong {
+    font-size: 1.35rem;
+  }
+  .site-shell .pour-hero .hero-quick-stats span {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 768px) and (max-height: 740px), (min-width: 769px) and (max-width: 1100px) and (max-height: 900px) {
+  .site-shell .pour-hero .hero-quick-stats {
+    display: none;
+  }
+}
+.site-shell .pour-hero .hero-actions a:nth-child(n) {
+  margin: 0;
+}
+@media (max-width: 768px) and (max-height: 740px) {
+  .pour-stage {
+    padding-top: 78px;
+    gap: 0;
+  }
+  .pour-scene {
+    width: clamp(130px, calc((100svh - 500px) / 1.12), 210px);
+    min-width: 0;
+  }
+  .site-shell .pour-hero .hero-copy h1 {
+    margin-block: 2px 12px;
+    font-size: 2rem;
+  }
+  .site-shell .pour-hero .hero-actions a:nth-child(n) {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.86rem;
+  }
+}
+.site-shell .pour-hero .hero-actions {
+  gap: 10px !important;
+}
+.site-shell .pour-hero .hero-copy h1 span,
+.site-shell .pour-hero .hero-copy h1 strong {
+  display: block;
+}
+@media (min-width: 769px) and (max-width: 1400px) {
+  .site-shell .pour-hero .hero-actions a:nth-child(n) {
+    padding: 0 13px;
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+  .site-shell .pour-hero .hero-quick-stats {
+    margin-top: 20px;
+  }
+}
+@media (min-width: 769px) and (max-height: 760px) {
+  .pour-hero .hero-copy {
+    padding-bottom: 20px;
+  }
+  .site-shell .pour-hero .hero-copy h1 {
+    margin-block: 4px 20px;
+    font-size: min(6vw, 9.2svh);
+  }
+}
+
+/* === Home hero: the coffee pourer fills the screen behind the text === */
+.pour-stage {
+  isolation: isolate;
+}
+.pour-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  order: 0;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.pour-scene img,
+.pour-scene canvas {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.pour-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 769px) {
+  .site-shell[dir='rtl'] .pour-hero .hero-copy {
+    grid-column: 2;
+  }
+  .site-shell[dir='rtl'] .pour-stage {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    direction: ltr;
+  }
+  .site-shell[dir='rtl'] .pour-hero .hero-copy {
+    direction: rtl;
+  }
+  .site-shell[dir='rtl'] .pour-scene {
+    right: 22%;
+    left: -22%;
+  }
+  .site-shell[dir='ltr'] .pour-scene {
+    right: -16%;
+    left: 16%;
+  }
+  .site-shell[dir='rtl'] .pour-scene::after {
+    background: linear-gradient(to left, #0d0e0c 0%, rgba(13, 14, 12, 0.72) 13%, transparent 32%), linear-gradient(to top, #0d0e0c, transparent 22%);
+  }
+  .site-shell[dir='ltr'] .pour-scene::after {
+    background: linear-gradient(to right, #0d0e0c 0%, rgba(13, 14, 12, 0.72) 13%, transparent 32%), linear-gradient(to top, #0d0e0c, transparent 22%);
+  }
+}
+@media (max-width: 768px) {
+  .pour-stage {
+    align-content: end;
+    padding: 76px 20px 88px;
+  }
+  .pour-scene {
+    top: 70px;
+    width: 100%;
+    height: calc(100svh - 500px);
+  }
+  .pour-scene img,
+  .pour-scene canvas {
+    object-position: 50% 50%;
+  }
+  .pour-scene::after {
+    background: linear-gradient(to top, #0d0e0c 0%, rgba(13, 14, 12, 0.55) 14%, transparent 32%);
+  }
+}
+@media (max-width: 768px) and (max-height: 740px) {
+  .pour-scene {
+    width: 100%;
+    height: calc(100svh - 400px);
+  }
+}
+/* Tablets and square windows: headline in one wide line right under the hands */
+@media (min-width: 769px) and (max-aspect-ratio: 11/10) {
+  .site-shell .pour-hero .pour-stage {
+    --shot: clamp(56.25vw, 56svh, 82vw);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: calc(84px + var(--shot) * 0.79) 5vw 20px;
+  }
+  .site-shell .pour-hero .hero-copy {
+    grid-column: 1;
+    width: 100%;
+  }
+  .site-shell .pour-hero .pour-scene {
+    top: 84px;
+    right: 0;
+    left: 0;
+    height: var(--shot);
+  }
+  .site-shell .pour-hero .pour-scene::after {
+    background: linear-gradient(to top, #0d0e0c 0%, rgba(13, 14, 12, 0.6) 14%, transparent 27%);
+  }
+  .site-shell .pour-hero .hero-copy h1 {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin: 8px 0 24px;
+  }
+  .site-shell .pour-hero .hero-copy h1 span {
+    flex-basis: 100%;
+  }
+  .site-shell .pour-hero .hero-copy h1 strong {
+    font-size: 7.2vw;
+    line-height: 1.3;
+  }
+  .site-shell[dir='ltr'] .pour-hero .hero-copy h1 strong {
+    font-size: 9.8vw;
+    line-height: 1.05;
+  }
+  .site-shell .pour-hero .hero-actions {
+    margin-top: 0;
+  }
+}
+@media (min-width: 769px) and (max-aspect-ratio: 11/10) and (max-height: 840px) {
+  .site-shell .pour-hero .pour-stage {
+    padding-top: calc(84px + var(--shot) * 0.76);
+  }
+  .site-shell .pour-hero .hero-copy h1 {
+    margin: 2px 0 12px;
+  }
+}
+/* Keep the lid of the dallah below the header while he pours */
+@media (min-width: 769px) and (min-aspect-ratio: 1101/1000) {
+  .pour-hero .pour-stage {
+    overflow: hidden;
+  }
+  .pour-hero .pour-scene {
+    top: 80px;
+  }
+  .pour-hero .pour-scene img,
+  .pour-hero .pour-scene canvas {
+    object-position: 50% 0;
+  }
+  .site-shell[dir='rtl'] .pour-hero .pour-scene::after {
+    background: linear-gradient(to left, #0d0e0c 0%, rgba(13, 14, 12, 0.72) 13%, transparent 32%), linear-gradient(to top, #0d0e0c 80px, transparent 30%);
+  }
+  .site-shell[dir='ltr'] .pour-hero .pour-scene::after {
+    background: linear-gradient(to right, #0d0e0c 0%, rgba(13, 14, 12, 0.72) 13%, transparent 32%), linear-gradient(to top, #0d0e0c 80px, transparent 30%);
   }
 }

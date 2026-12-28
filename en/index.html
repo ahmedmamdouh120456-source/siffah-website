@@ -66,49 +66,17 @@
       </div>
     </header>
       <main>
-        <section class="home-hero">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-            <source src="/assets/hero.mp4" type="video/mp4" />
-          </video>
-          <div class="hero-shade"></div>
-          <div class="hero-dallah-orbit" aria-hidden="true">
-      <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="heroOrbitGold" x1="60" y1="40" x2="250" y2="270" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#c9ff18" />
-            <stop offset="55%" stop-color="#e3be58" />
-            <stop offset="100%" stop-color="#7c5d16" />
-          </linearGradient>
-        </defs>
-        <g class="orbit-ring-slow">
-          <circle cx="160" cy="160" r="144" stroke="rgba(201,255,24,0.28)" stroke-width="1.1" stroke-dasharray="6 10" />
-          <circle cx="160" cy="16" r="3.5" fill="#c9ff18" />
-          <circle cx="304" cy="160" r="2.5" fill="#e3be58" />
-        </g>
-        <g class="orbit-ring-rev">
-          <circle cx="160" cy="160" r="114" stroke="rgba(227,190,88,0.24)" stroke-width="1" stroke-dasharray="14 8" />
-        </g>
-        <g class="hero-dallah-silhouette">
-          <circle cx="164" cy="64" r="5" stroke="#c9ff18" stroke-width="2" />
-          <path d="M164 69 L164 81" stroke="#e3be58" stroke-width="2" stroke-linecap="round" />
-          <path d="M138 103 C141 86, 154 79, 164 79 C174 79, 187 86, 190 103 Z" stroke="url(#heroOrbitGold)" stroke-width="2.4" stroke-linejoin="round" />
-          <path d="M132 103 L196 103" stroke="#c9ff18" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M141 103 C139 124, 134 140, 124 157 C110 180, 108 214, 124 238 C133 250, 146 256, 164 256 C182 256, 195 250, 204 238 C220 214, 218 180, 204 157 C194 140, 189 124, 187 103" stroke="url(#heroOrbitGold)" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M126 164 C102 157, 78 140, 58 112 C54 106, 59 101, 66 106 C84 120, 104 130, 133 136" stroke="url(#heroOrbitGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M189 114 C222 112, 245 135, 245 168 C245 198, 228 219, 205 230" stroke="url(#heroOrbitGold)" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M164 152 L175 166 L164 180 L153 166 Z" stroke="#c9ff18" stroke-width="1.8" />
-          <path d="M138 256 L130 272 L198 272 L190 256" stroke="url(#heroOrbitGold)" stroke-width="2.4" stroke-linejoin="round" />
-        </g>
-      </svg>
-    </div>
+        <section class="home-hero pour-hero" data-pour data-frames="72">
+          <div class="pour-stage">
+          <div class="pour-scene">
+            <picture>
+              <source media="(max-width: 768px)" srcset="/assets/pour/m/00.webp" />
+              <img src="/assets/pour/d/00.webp" width="1600" height="900" alt="A man in a black thobe and red shemagh pouring Saudi coffee from a silver dallah into a small cup" fetchpriority="high" decoding="async" />
+            </picture>
+            <canvas aria-hidden="true"></canvas>
+          </div>
           <div class="hero-copy motion-reveal">
-            <p class="eyebrow"><span></span> A CREATIVE COMPANY IN RIYADH <svg class="saudi-eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 3v2M10 6h4l1 2H9l1-2Z" />
-    <path d="M9 8c-1.8 2.2-2.2 5.4-1 8.5.5 1.3 1.7 2.5 4 2.5s3.5-1.2 4-2.5c1.2-3.1.8-6.3-1-8.5" />
-    <path d="M8.5 10.5C6.2 10 4.5 9 3.5 7.5c.6 2.8 2 4.8 4.4 5.5" />
-    <path d="M15.4 9.5c2.2 0 3.6 1.4 3.6 3.5s-1.4 3.5-3.4 3.8" />
-    <path d="M8.5 21h7" />
-  </svg></p>
+            <p class="hero-place"><svg class="hero-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.600 7-8 7-11a7 7 0 0 0-14 0c0 3 2.5 6.400 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> A CREATIVE COMPANY IN RIYADH</p>
             <h1>
               <span>WE MAKE.</span>
               <strong>MOMENTS</strong>
@@ -116,13 +84,9 @@
               <strong>STORIES</strong>
             </h1>
             <div class="hero-actions flex-wrap">
-              <a class="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="https://store.siffah.com/en">
-                Browse Siffah Store <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </a>
-              <a href="#work">
-                Explore our work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </a>
-              <a href="/en/contact">Start a project</a>
+              <a class="min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="https://store.siffah.com/en"><svg class="hero-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg> <span>Browse Siffah Store</span></a>
+              <a href="#work"><svg class="hero-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg> <span>Explore our work</span></a>
+              <a href="/en/contact"><svg class="hero-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4V16H4V5Z"/><path d="M8.5 10.5h7"/></svg> <span>Start a project</span></a>
             </div>
             <div class="hero-quick-stats" aria-label="Siffah highlights">
               <div><strong>+20</strong><span>Real Projects</span></div>
@@ -130,9 +94,7 @@
               <div><strong>+14</strong><span>Brand Partners</span></div>
             </div>
           </div>
-          <div class="hero-index">
-            <span>01</span>
-            <i></i>
+          <p class="pour-hint" aria-hidden="true">Scroll, coffee is on us <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></p>
           </div>
         </section>
 
