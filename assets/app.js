@@ -227,6 +227,7 @@
           const cat = card.getAttribute('data-category') || '';
           card.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
         });
+        reel.toggleAttribute('data-filtered', filter !== 'all');
         reel.scrollTo({ left: 0, behavior: 'smooth' });
       });
     });
