@@ -2504,3 +2504,52 @@
 .services-list .service-row {
   min-height: 150px;
 }
+
+/* === Home: client logos === */
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 56px;
+  padding: 1px;
+  background: #2b2d27;
+}
+.client-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.08;
+  min-height: 0;
+  background: #0f100e;
+}
+.client-cell img {
+  position: absolute;
+  inset: 25% 21%;
+  width: 58%;
+  height: 50%;
+  object-fit: contain;
+}
+.client-cell--more {
+  align-content: center;
+  gap: 2px;
+  background: var(--accent);
+  color: #0d0e0c;
+  text-align: center;
+}
+.client-cell--more strong {
+  font-size: clamp(0.82rem, 1.25vw, 1.15rem);
+  font-weight: 900;
+}
+.client-cell--more span {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .client-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 32px;
+  }
+  .client-cell--more strong {
+    font-size: 0.72rem;
+  }
+}
