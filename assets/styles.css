@@ -2784,3 +2784,54 @@
   }
 }
 
+/* === About: work strip, and one lime section instead of two in a row === */
+.about-hero {
+  min-height: 0;
+}
+.about-work {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.3fr;
+  gap: 12px;
+  padding: 0 7vw 90px;
+}
+.about-work img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 25vw, 400px);
+  border-radius: 6px;
+  object-fit: cover;
+}
+.oa-note {
+  background: #15170f;
+  color: #f2f2eb;
+}
+.oa-note .eyebrow.dark {
+  color: #c3c4bd;
+}
+.oa-note .eyebrow span {
+  background: var(--accent);
+}
+.oa-note h2 em {
+  color: var(--accent);
+}
+.oa-note a {
+  border-bottom-color: var(--accent);
+}
+.oa-note::before {
+  filter: none;
+  opacity: 0.12;
+}
+@media (max-width: 700px) {
+  .about-work {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px 56px;
+  }
+  .about-work img {
+    height: 42vw;
+  }
+  .about-work img:first-child {
+    grid-column: 1 / -1;
+    height: 56vw;
+  }
+}
+
