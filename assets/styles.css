@@ -2835,3 +2835,80 @@
   }
 }
 
+/* === Contact: fields you can see, and WhatsApp beside the e-mail button === */
+.contact-layout {
+  margin-top: 56px;
+}
+.contact-form {
+  gap: 24px;
+}
+.contact-form label > span {
+  color: #d5d7cd;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 14px 16px;
+  border: 1px solid #6b6d64;
+  border-radius: 10px;
+  background: #15170f;
+  font-size: 1rem;
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+.form-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border: 1px solid #6b6d64;
+  border-radius: var(--radius-control);
+  font-weight: 800;
+}
+.form-whatsapp:hover,
+.form-whatsapp:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.contact-form .form-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b9bab2;
+  font-size: 0.86rem;
+}
+.contact-info span {
+  margin-bottom: 6px;
+  color: #a3a49c;
+  font-size: 0.86rem;
+}
+.site-shell[dir='rtl'] .contact-info a {
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .form-actions > * {
+    flex: 1 1 100%;
+  }
+}
+@media (min-width: 701px) {
+  .contact-form label:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  .interior-hero .statement-row {
+    gap: 6px 12px;
+    font-size: 0.86rem;
+  }
+}
+
