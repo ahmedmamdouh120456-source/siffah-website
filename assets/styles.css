@@ -1729,3 +1729,48 @@
     flex-shrink: 0;
   }
 }
+
+/* === Assistant button: finger-heart icon === */
+.finger-heart [stroke="none"],
+.finger-heart__love {
+  stroke: none;
+}
+.finger-heart {
+  transform-origin: 60px 118px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.finger-heart__love {
+  transform-origin: 55px 21px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saudi-dallah-btn:hover .finger-heart,
+.saudi-dallah-btn.is-pouring .finger-heart {
+  transform: rotate(-7deg);
+}
+.saudi-dallah-btn:hover .finger-heart__love,
+.saudi-dallah-btn.is-pouring .finger-heart__love {
+  transform: scale(1.22);
+}
+.saudi-dallah-btn__toast {
+  font-size: 0.92rem;
+}
+@media (min-width: 769px) {
+  .saudi-dallah-svg-char {
+    width: 62px;
+    height: 62px;
+    transform: translate(5px, 5px);
+  }
+  .saudi-dallah-btn__badge {
+    transform: translate(-8px, -3px);
+  }
+}
+.saudi-dallah-btn:focus-visible .saudi-dallah-btn__toast {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .finger-heart,
+  .finger-heart__love {
+    transition: none;
+  }
+}
