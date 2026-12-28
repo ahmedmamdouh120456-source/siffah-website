@@ -123,25 +123,25 @@
     }
   }
 
-  // 6b. Home hero: scroll scrubs the frames of a man pouring coffee (static picture on reduced motion or Save-Data)
-  const pourHero = document.querySelector('[data-pour]');
+  // 6b. Scroll scrubs picture frames: the hero (a man pouring coffee) and the box of dates (lid opens going down, closes going up)
+  // Static pictures stay on reduced motion or Save-Data
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (pourHero && !reducedMotion && !saveData) {
-    const scene = pourHero.querySelector('.pour-scene');
+  const scrubFrames = (root, name, onPaint) => {
+    if (!root || reducedMotion || saveData) return;
+    const scene = root.querySelector('[data-scene]');
     const canvas = scene.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    const words = pourHero.querySelectorAll('h1 strong');
-    const total = Number(pourHero.getAttribute('data-frames'));
-    const folder = `/assets/pour/${isMobile ? 'm' : 'd'}/`;
+    const total = Number(root.getAttribute('data-frames'));
+    const folder = `/assets/${name}/${isMobile ? 'm' : 'd'}/`;
     const frames = [];
     let shown = 0;
     let drawn = null;
     let ticking = false;
-    pourHero.classList.add('is-live');
+    root.classList.add('is-live');
 
     const target = () => {
-      const room = pourHero.offsetHeight - window.innerHeight;
-      return Math.min(Math.max(-pourHero.getBoundingClientRect().top / room, 0), 1);
+      const room = root.offsetHeight - window.innerHeight;
+      return Math.min(Math.max(-root.getBoundingClientRect().top / room, 0), 1);
     };
     const nearest = (index) => {
       for (let d = 0; d < total; d += 1) {
@@ -151,7 +151,7 @@
       return null;
     };
     const paint = () => {
-      const img = nearest(Math.round(shown * (total - 1)));
+      const img = nearest(onPaint(shown, total));
       if (img && img !== drawn) {
         if (canvas.width !== img.naturalWidth) {
           canvas.width = img.naturalWidth;
@@ -162,12 +162,6 @@
         drawn = img;
         scene.classList.add('is-drawn');
       }
-      // Coffee flows between 0.2 and 0.86 of the scroll; the words share that stretch
-      const poured = Math.min(Math.max((shown - 0.2) / 0.66, 0), 1) * words.length;
-      words.forEach((word, i) => {
-        word.style.setProperty('--fill', `${(Math.min(Math.max(poured - i, 0), 1) * 100).toFixed(1)}%`);
-      });
-      pourHero.classList.toggle('is-pouring', shown > 0.04);
     };
     const step = () => {
       const goal = target();
@@ -198,8 +192,37 @@
       img.src = `${folder}${String(i).padStart(2, '0')}.webp`;
       img.decode().then(() => { frames[i] = img; wake(); }, () => {}).then(next);
     };
-    for (let lane = 0; lane < 6; lane += 1) next();
-  }
+    const load = () => { for (let lane = 0; lane < 6; lane += 1) next(); };
+    // Frames load when the section is about two screens away
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      near.disconnect();
+      load();
+    }, { rootMargin: '200% 0px' });
+    near.observe(root);
+  };
+
+  const pourHero = document.querySelector('[data-pour]');
+  const pourWords = pourHero ? pourHero.querySelectorAll('h1 strong') : [];
+  scrubFrames(pourHero, 'pour', (shown, total) => {
+    // Coffee flows between 0.2 and 0.86 of the scroll; the words share that stretch
+    const poured = Math.min(Math.max((shown - 0.2) / 0.66, 0), 1) * pourWords.length;
+    pourWords.forEach((word, i) => {
+      word.style.setProperty('--fill', `${(Math.min(Math.max(poured - i, 0), 1) * 100).toFixed(1)}%`);
+    });
+    pourHero.classList.toggle('is-pouring', shown > 0.04);
+    return Math.round(shown * (total - 1));
+  });
+
+  const datesBox = document.querySelector('[data-dates]');
+  const datesWords = datesBox ? datesBox.querySelectorAll('.moments-word') : [];
+  scrubFrames(datesBox, 'dates', (shown, total) => {
+    // The lid moves between 0.08 and 0.82 of the scroll, then rests open; words light up with it
+    const open = Math.min(Math.max((shown - 0.08) / 0.74, 0), 1);
+    datesWords.forEach((word, i) => word.classList.toggle('is-lit', open >= i / datesWords.length + 0.06));
+    return Math.round(open * (total - 1));
+  });
 
   // 7. Interactive Edge-Docked Saudi Dallah (Glides along right margin without covering text + pours green Saudi coffee + Site Assistant)
   const dallahBtn = document.getElementById('siffah-dallah-btn');
