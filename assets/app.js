@@ -205,7 +205,6 @@
   const dallahBtn = document.getElementById('siffah-dallah-btn');
   const concierge = document.getElementById('siffah-concierge');
   const conciergeStage = document.getElementById('siffah-concierge-stage');
-  const pagePourStage = document.getElementById('saudi-page-pour');
   const msgBox = document.getElementById('siffah-concierge-messages');
   const chipsBox = document.getElementById('siffah-concierge-chips');
   const formEl = document.getElementById('siffah-concierge-form');
@@ -233,6 +232,24 @@
     });
   });
 
+  // Home: pick a trait, the picture changes to a project that carries it
+  const character = document.getElementById('character');
+  if (character) {
+    const words = [...character.querySelectorAll('.character-word')];
+    const shots = [...character.querySelectorAll('.character-shot')];
+    const cta = character.querySelector('.character-cta');
+    words.forEach((word, i) => {
+      word.addEventListener('click', () => {
+        words.forEach((w, k) => w.setAttribute('aria-pressed', String(k === i)));
+        shots.forEach((s, k) => {
+          s.classList.toggle('is-on', k === i);
+          s.querySelector('a').tabIndex = k === i ? 0 : -1;
+        });
+        cta.href = word.dataset.wa;
+      });
+    });
+  }
+
   // Helper to play visible green-coffee pouring animation on any stage element
   const playStagePour = (el) => {
     if (!el) return;
@@ -242,40 +259,6 @@
     window.clearTimeout(el._pourT);
     el._pourT = window.setTimeout(() => el.classList.remove('is-pouring-stage'), 2400);
   };
-
-  if (pagePourStage) {
-    pagePourStage.addEventListener('click', () => playStagePour(pagePourStage));
-    // Auto-pour Saudi coffee smoothly the first time the visitor scrolls to the Dallah centerpiece!
-    if ('IntersectionObserver' in window) {
-      let autoPoured = false;
-      const pourObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !autoPoured) {
-              autoPoured = true;
-              window.setTimeout(() => playStagePour(pagePourStage), 260);
-              pourObs.disconnect();
-            }
-          });
-        },
-        { threshold: 0.35 }
-      );
-      pourObs.observe(pagePourStage);
-    }
-  }
-
-  // Smooth horizontal watermark drift on scroll + subtle magnetic hover on desktop primary CTAs
-  const saudiSection = document.getElementById('saudi-hospitality');
-  if (saudiSection && !reducedMotion) {
-    const updateDrift = () => {
-      const rect = saudiSection.getBoundingClientRect();
-      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-      const clamped = Math.max(-0.5, Math.min(1.5, progress));
-      saudiSection.style.setProperty('--dallah-drift', `${((clamped - 0.5) * 140).toFixed(1)}px`);
-    };
-    updateDrift();
-    window.addEventListener('scroll', updateDrift, { passive: true });
-  }
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
     document.querySelectorAll('.dual-cta-btn').forEach((btn) => {
@@ -483,14 +466,14 @@
 
     const quickChips = isEn
       ? [
-          ['Pour Saudi coffee ☕', 'Pour a cup of Saudi coffee'],
+          ['What is my brand’s character?', '#character'],
           ['Services', 'What services does Siffah offer?'],
           ['Store & Prices', 'Packages and pricing'],
           ['Portfolio', 'Show me your work'],
           ['Hours & Contact', 'Contact details and hours'],
         ]
       : [
-          ['صبّ لي فنجال قهوة ☕', 'صبّ لي فنجال قهوة سعودية'],
+          ['وش صِفة علامتي؟', '#character'],
           ['وش خدمات صِفّة؟', 'وش خدمات صِفّة؟'],
           ['الباقات والأسعار', 'أبي أشوف الباقات والأسعار في المتجر'],
           ['طرق الدفع', 'وش طرق الدفع المتاحة؟'],
@@ -502,7 +485,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = label;
-      btn.addEventListener('click', () => answerQuery(query));
+      btn.addEventListener('click', () => {
+        if (!query.startsWith('#')) return answerQuery(query);
+        const target = document.querySelector(query);
+        if (!target) return window.location.assign(`${prefix}/${query}`);
+        toggleConcierge(false);
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
       chipsBox.appendChild(btn);
     });
 
