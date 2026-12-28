@@ -2428,3 +2428,186 @@
   width: 34px;
   height: 40px;
 }
+
+/* === Home: offers slider after the intro. Each slide is a store package shown on real work === */
+.offers {
+  position: relative;
+  width: min(92%, 1380px);
+  margin: 88px auto 0;
+}
+.offers__track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  border-radius: 28px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.offers__track::-webkit-scrollbar {
+  display: none;
+}
+.offer {
+  position: relative;
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  height: clamp(420px, 36vw, 540px);
+  overflow: hidden;
+  background: var(--offer-bg);
+  color: #f8f8f3;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.offer--ramadan {
+  --offer-bg: #070203;
+}
+.offer--launch {
+  --offer-bg: #1b110c;
+}
+.offer--identity {
+  --offer-bg: #17191b;
+}
+.offer img {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+}
+.offer::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 64.2%;
+  background: linear-gradient(to left, var(--offer-bg), transparent 42%);
+}
+[dir='ltr'] .offer::after {
+  background: linear-gradient(to right, var(--offer-bg), transparent 42%);
+}
+.offer__copy {
+  position: relative;
+  z-index: 1;
+  width: min(46%, 560px);
+  padding-inline-start: clamp(28px, 4.5vw, 68px);
+}
+.offer__copy h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.5vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.offer__copy p {
+  margin: 14px 0 26px;
+  color: #dcdcd2;
+  font-size: 1.05rem;
+  line-height: 1.95;
+}
+.offer__copy b {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.offers__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.offers__nav[hidden] {
+  display: none;
+}
+.offers__nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.offers__nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir='ltr'] .offers__nav [data-step] svg {
+  transform: scaleX(-1);
+}
+.offers__nav button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+.offers__dots {
+  display: flex;
+}
+.offers__dots button {
+  width: 30px;
+}
+.offers__dots button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.35;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+.offers__dots button[aria-current]::before {
+  width: 26px;
+  opacity: 1;
+}
+.offers__pause .i-play,
+.offers__pause.is-paused .i-pause {
+  display: none;
+}
+.offers__pause.is-paused .i-play {
+  display: inline;
+}
+@media (max-width: 768px) {
+  .offers {
+    margin-top: 48px;
+  }
+  .offers__track {
+    border-radius: 22px;
+  }
+  .offer {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    height: auto;
+    min-height: 560px;
+  }
+  .offer img {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 300px;
+  }
+  .offer::after,
+  [dir='ltr'] .offer::after {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 301px;
+    background: linear-gradient(to top, var(--offer-bg), transparent 45%);
+  }
+  .offer__copy {
+    width: 100%;
+    padding: 300px 22px 28px;
+  }
+  .offer__copy p {
+    margin: 10px 0 20px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+

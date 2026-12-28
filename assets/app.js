@@ -503,3 +503,78 @@
     });
   }
 })();
+
+/* Home: offers slider. Native scroll with snap; the script adds buttons, auto-advance and expiry */
+(function () {
+  const root = document.querySelector('[data-offers]');
+  if (!root) return;
+  root.querySelectorAll('[data-until]').forEach((slide) => {
+    if (Date.now() >= Date.parse(slide.dataset.until)) slide.remove();
+  });
+  const track = root.querySelector('.offers__track');
+  const slides = [...track.children];
+  const nav = root.querySelector('.offers__nav');
+  if (slides.length < 2) {
+    if (!slides.length) root.remove();
+    return;
+  }
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dots = nav.querySelector('.offers__dots');
+  const pause = nav.querySelector('.offers__pause');
+  let current = 0;
+  let paused = still;
+  let held = false;
+  let visible = false;
+  let timer = 0;
+
+  const mark = (index) => {
+    current = index;
+    [...dots.children].forEach((dot, i) => {
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+  const go = (index) => {
+    const next = (index + slides.length) % slides.length;
+    track.scrollTo({ left: slides[next].offsetLeft, behavior: still ? 'auto' : 'smooth' });
+    mark(next);
+  };
+  const plan = () => {
+    clearTimeout(timer);
+    if (paused || held || !visible) return;
+    timer = setTimeout(() => { go(current + 1); plan(); }, 6000);
+  };
+  const setPaused = (value) => {
+    paused = value;
+    pause.classList.toggle('is-paused', value);
+    pause.setAttribute('aria-label', value ? pause.dataset.play : pause.dataset.pause);
+    plan();
+  };
+
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `${nav.dataset.go} ${i + 1}`);
+    dot.addEventListener('click', () => { go(i); setPaused(true); });
+    dots.append(dot);
+  });
+  nav.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => { go(current + Number(button.dataset.step)); setPaused(true); });
+  });
+  pause.addEventListener('click', () => setPaused(!paused));
+  track.addEventListener('scroll', () => {
+    clearTimeout(track.settle);
+    track.settle = setTimeout(() => mark(Math.round(Math.abs(track.scrollLeft) / track.clientWidth)), 120);
+  }, { passive: true });
+  track.addEventListener('touchstart', () => setPaused(true), { passive: true, once: true });
+  root.addEventListener('mouseenter', () => { held = true; plan(); });
+  root.addEventListener('mouseleave', () => { held = false; plan(); });
+  root.addEventListener('focusin', () => { held = true; plan(); });
+  root.addEventListener('focusout', () => { held = false; plan(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; plan(); }, { threshold: 0.5 }).observe(track);
+  }
+  mark(0);
+  setPaused(paused);
+  nav.hidden = false;
+})();
