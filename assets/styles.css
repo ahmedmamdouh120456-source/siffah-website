@@ -1721,3 +1721,11 @@
     column-gap: clamp(14px, 1.5vw, 28px);
   }
 }
+
+/* Home services on phones: show the service picture so the number sits on it, not on the title */
+@media (max-width: 768px) {
+  .services-list .service-thumb {
+    display: block !important;
+    flex-shrink: 0;
+  }
+}
