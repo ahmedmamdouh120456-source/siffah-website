@@ -261,7 +261,7 @@
         if (!hasContact) {
           finalLinks.push({
             label: isEn ? 'Contact Us (WhatsApp)' : 'تواصل معنا (واتساب)',
-            href: 'https://wa.me/966597071271',
+            href: 'https://wa.me/966567089270',
             external: true,
           });
         }
@@ -312,7 +312,7 @@
             : 'أبشر! في متجر صِفّة عندنا أكثر من 47 خدمة وباقة إبداعية في 12 قسم بأسعار ومدد واضحة وتقدر تختار وتطلب بنفسك أونلاين فوراً، أو تتواصل معنا نضبّط لك عرض خاص.',
           [
             { label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl },
-            { label: isEn ? 'WhatsApp Us' : 'تواصل معنا واتساب', href: 'https://wa.me/966597071271', external: true },
+            { label: isEn ? 'WhatsApp Us' : 'تواصل معنا واتساب', href: 'https://wa.me/966567089270', external: true },
           ]
         );
         return;
@@ -366,10 +366,10 @@
         addMessage(
           'bot',
           isEn
-            ? 'We are based in Riyadh, Saudi Arabia.\nHours: Sun–Thu 9:00 AM – 6:00 PM | Fri–Sat 4:00 PM – 10:00 PM.\nPhone/WhatsApp: 0597071271 | Email: info@siffah.com'
-            : 'حيّاك الله في الرياض!\nأوقات الدوام: الأحد – الخميس (09:00 ص – 06:00 م) | الجمعة – السبت (04:00 م – 10:00 م).\nجوال وواتساب: 0597071271 | الإيميل: info@siffah.com',
+            ? 'We are based in Riyadh, Saudi Arabia.\nHours: Sun–Thu 9:00 AM – 6:00 PM | Fri–Sat 4:00 PM – 10:00 PM.\nPhone/WhatsApp: 0567089270 | Email: info@siffah.com'
+            : 'حيّاك الله في الرياض!\nأوقات الدوام: الأحد – الخميس (09:00 ص – 06:00 م) | الجمعة – السبت (04:00 م – 10:00 م).\nجوال وواتساب: 0567089270 | الإيميل: info@siffah.com',
           [
-            { label: isEn ? 'WhatsApp Now' : 'تواصل معنا واتساب', href: 'https://wa.me/966597071271', external: true },
+            { label: isEn ? 'WhatsApp Now' : 'تواصل معنا واتساب', href: 'https://wa.me/966567089270', external: true },
             { label: isEn ? 'Contact Page' : 'صفحة التواصل', href: `${prefix}/contact` },
           ]
         );
@@ -397,7 +397,7 @@
           : 'أبشر بعزّك! تقدر تختار باقتك بنفسك من متجر صِفّة فوراً، أو ترسل سؤالك لفريقنا بالرياض على واتساب ونرد عليك مباشرة.',
         [
           { label: isEn ? 'Choose in Siffah Store ↗' : 'اختر بنفسك من متجر صِفّة ↗', href: storeUrl },
-          { label: isEn ? 'Send on WhatsApp ↗' : 'أرسل لنا على واتساب ↗', href: `https://wa.me/966597071271?text=${waText}`, external: true },
+          { label: isEn ? 'Send on WhatsApp ↗' : 'أرسل لنا على واتساب ↗', href: `https://wa.me/966567089270?text=${waText}`, external: true },
         ]
       );
     };
